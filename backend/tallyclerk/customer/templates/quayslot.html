@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Quayslot, Port of Valmer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #2b2b2b; font: 15px Arial, Helvetica, sans-serif; }
+  header { background: linear-gradient(#2f86c8, #1d6aa8); color: #fff; padding: 10px 16px; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+  header b { font-size: 19px; } header a { color: #fff; }
+  main { padding: 16px; max-width: 900px; }
+  h1 { font-size: 20px; margin: 0 0 12px; color: #1d6aa8; }
+  input[type=text] { border: 1px solid #aaa; border-radius: 3px; padding: 7px 8px; font: inherit; width: 220px; }
+  button { background: #3f9c35; color: #fff; border: 1px solid #2f7a28; border-radius: 3px; padding: 8px 18px; font: bold 14px Arial, sans-serif; cursor: pointer; }
+  button.grey { background: #eee; color: #333; border-color: #bbb; font-weight: normal; padding: 4px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ffbf3f; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #cfdbe5; padding: 4px 14px; text-align: left; font-weight: normal; height: 32px; }
+  th { background: #eaf2f8; }
+  td.full { color: #6f6f6f; background: #f4f4f4; }
+  td label { display: block; cursor: pointer; }
+  .note { border: 1px solid #e2c15c; background: #fff7dc; padding: 9px 12px; margin: 0 0 14px; }
+  .done { border: 1px solid #8cc486; background: #eef8ec; padding: 14px; font-size: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+</style>
+</head>
+<body>
+<header><b>Quayslot</b><span>Port of Valmer, truck appointments</span><a href="{{ base }}/quayslot">Book a slot</a><a href="{{ base }}/quayslot/bookings">My bookings</a><a href="{{ base }}/cargodesk">Back to CargoDesk</a></header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

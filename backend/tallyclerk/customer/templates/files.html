@@ -1,0 +1,17 @@
+{% extends "cargodesk.html" %}
+{% block path %}Import &gt; Files{% endblock %}
+{% block main %}
+<form method="get" action="{{ base }}/cargodesk" class="row">
+  <label for="q" style="width:auto">File, B/L or container</label>
+  <input type="text" id="q" name="q" value="{{ q }}"><button>Search</button>
+</form>
+<div class="scroll"><table>
+  <tr><th>File</th><th>Bill of lading</th><th>Container</th><th>Customer</th><th>Vessel</th><th>ETA</th><th>Last free day</th><th>Status</th></tr>
+  {% for f in files %}
+  <tr><td><a href="{{ base }}/cargodesk/files/{{ f.file_no }}">{{ f.file_no }}</a></td><td>{{ f.bl }}</td><td>{{ f.container }}</td><td>{{ f.consignee }}</td><td>{{ f.vessel }}</td><td>{{ f.eta|day }}</td><td>{{ f.last_free_day|day }}</td><td>{{ f.status }}</td></tr>
+  {% else %}
+  <tr><td colspan="8">No file found.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
+{% block status %}{{ files|length }} record(s){% endblock %}

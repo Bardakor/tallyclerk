@@ -1,0 +1,9 @@
+{% extends "quayslot.html" %}
+{% block main %}
+<h1>Book a truck slot</h1>
+{% if message %}<p class="note">{{ message }}</p>{% endif %}
+<form method="get" action="{{ base }}/quayslot/slots" class="row">
+  <label for="container">Container number</label>
+  <input type="text" id="container" name="container" autocomplete="off"><button>Find slots</button>
+</form>
+{% endblock %}

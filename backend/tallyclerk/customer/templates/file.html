@@ -1,0 +1,31 @@
+{% extends "cargodesk.html" %}
+{% block path %}Import &gt; Files &gt; {{ file.file_no }}{% endblock %}
+{% macro field(name, label, value) %}<div class="row"><label for="{{ name }}">{{ label }}</label><input type="text" id="{{ name }}" name="{{ name }}" value="{{ value }}" autocomplete="off"></div>{% endmacro %}
+{% macro save() %}<button form="edit">{{ "Record changes" if moved else "Save" }}</button>{% endmacro %}
+{% macro cancel() %}<form method="post" action="{{ base }}/cargodesk/files/{{ file.file_no }}/cancel" style="display:inline"><button>Cancel shipment</button></form>{% endmacro %}
+{% block main %}
+{% if moved %}<div class="row" style="justify-content:flex-end">{{ save() }}</div>{% endif %}
+<fieldset>
+  <div class="row"><span class="name">File</span><b>{{ file.file_no }}</b></div>
+  <div class="row"><span class="name">Bill of lading</span><b>{{ file.bl }}</b></div>
+  <div class="row"><span class="name">Container</span><b>{{ file.container }}</b></div>
+  <div class="row"><span class="name">Customer</span><b>{{ file.consignee }}</b></div>
+  <div class="row"><span class="name">Vessel</span><b>{{ file.vessel }}</b></div>
+  <div class="row"><span class="name">Status</span><b>{{ file.status }}</b></div>
+</fieldset>
+<form id="edit" method="post" action="{{ base }}/cargodesk/files/{{ file.file_no }}">
+<fieldset>
+  {% if moved %}
+  {{ field("slot_ref", "Gate appointment", file.slot_ref) }}
+  {{ field("last_free_day", "Demurrage-free until", file.last_free_day|day) }}
+  {{ field("eta", "Arrival (est.)", file.eta|day) }}
+  {% else %}
+  {{ field("eta", "ETA", file.eta|day) }}
+  {{ field("last_free_day", "Last free day", file.last_free_day|day) }}
+  {{ field("slot_ref", "Truck slot ref.", file.slot_ref) }}
+  {% endif %}
+</fieldset>
+</form>
+<div class="row">{% if not moved %}{{ save() }} {% endif %}{{ cancel() }} <a href="{{ base }}/cargodesk">Back to files</a></div>
+{% endblock %}
+{% block status %}{{ message or "Ready" }}{% endblock %}

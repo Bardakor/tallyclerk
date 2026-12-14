@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>CargoDesk 4.2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d6d3ca; color: #111; font: 14px Tahoma, Verdana, sans-serif; }
+  .bar { background: #1f3a5f; color: #fff; padding: 6px 12px; display: flex; gap: 18px; align-items: center; }
+  .bar b { font-size: 15px; } .bar a { color: #cfe0ff; } .bar span { margin-left: auto; font-size: 12px; }
+  .path { background: #ece9e0; border-bottom: 1px solid #9c998f; padding: 5px 12px; font-size: 12px; }
+  main { padding: 14px 12px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #a9a69c; padding: 6px 8px; text-align: left; white-space: nowrap; }
+  th { background: #ece9e0; font-weight: normal; font-size: 12px; }
+  tr:nth-child(even) td { background: #f6f5f1; }
+  .scroll { overflow-x: auto; }
+  input[type=text] { border: 2px inset #cfccc2; background: #fff; padding: 5px 6px; font: inherit; width: 210px; max-width: 100%; }
+  button { border: 2px outset #e8e5dc; background: #dedbd2; padding: 5px 16px; font: inherit; cursor: pointer; }
+  button:active { border-style: inset; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #1f3a5f; outline-offset: 1px; }
+  fieldset { border: 1px solid #9c998f; background: #ece9e0; margin: 0 0 12px; padding: 12px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 9px; }
+  .row label, .row .name { width: 170px; }
+  .status { position: fixed; bottom: 0; left: 0; right: 0; background: #ece9e0; border-top: 1px solid #9c998f; padding: 4px 12px; font-size: 11px; color: #5d5a52; }
+  .veil { position: fixed; inset: 0; background: #0007; display: grid; place-items: center; }
+  .box { background: #ece9e0; border: 2px outset #fff; width: min(430px, 92vw); }
+  .box h2 { margin: 0; background: #1f3a5f; color: #fff; font-size: 13px; padding: 5px 8px; }
+  .box div { padding: 16px; }
+</style>
+</head>
+<body>
+<div class="bar"><b>CargoDesk</b><a href="{{ base }}/cargodesk">Files</a><a href="{{ base }}/quayslot">Quayslot terminal</a><span>CORVANE FREIGHT &middot; {{ today|day }}</span></div>
+<div class="path">{% block path %}{% endblock %}</div>
+<main>{% block main %}{% endblock %}</main>
+<div class="status">{% block status %}Ready{% endblock %}</div>
+{% if popup %}
+<div class="veil"><div class="box" role="dialog" aria-modal="true" aria-label="System message"><h2>System message</h2><div>
+  <p>CargoDesk will be stopped for maintenance on Sunday 10/01/2027 from 06:00 to 08:00.</p>
+  <form method="post" action="{{ base }}/cargodesk/message/close"><button>Close</button></form>
+</div></div></div>
+{% endif %}
+</body>
+</html>

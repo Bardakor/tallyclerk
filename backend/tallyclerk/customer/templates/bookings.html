@@ -1,0 +1,10 @@
+{% extends "quayslot.html" %}
+{% block main %}
+<h1>My bookings</h1>
+<form method="get" action="{{ base }}/quayslot/bookings" class="row"><label for="container">Container number</label><input type="text" id="container" name="container" value="{{ container }}"><button class="grey">Filter</button></form>
+<table>
+  <tr><th>Reference</th><th>Container</th><th>Day</th><th>Time</th><th>Status</th><th></th></tr>
+  {% for b in bookings %}<tr><td>{{ b.ref }}</td><td>{{ b.container }}</td><td>{{ b.day|day }}</td><td>{{ "%02d:00"|format(b.hour) }}</td><td>{{ b.status }}</td><td>{% if b.status == "booked" %}<form method="post" action="{{ base }}/quayslot/bookings/{{ b.ref }}/cancel"><button class="grey">Cancel booking</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6">No booking.</td></tr>{% endfor %}
+</table>
+{% endblock %}

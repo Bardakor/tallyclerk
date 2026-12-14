@@ -1,0 +1,15 @@
+{% extends "quayslot.html" %}
+{% block main %}
+<h1>Slots for {{ container }}</h1>
+<form method="post" action="{{ base }}/quayslot/book">
+<input type="hidden" name="container" value="{{ container }}">
+<table>
+  <tr><th>Day</th>{% for hour in hours %}<th>{{ "%02d:00"|format(hour) }}</th>{% endfor %}</tr>
+  {% for day in days %}<tr><th>{{ day.strftime("%a") }} {{ day|day }}</th>
+    {% for hour in hours %}{% set slot = offer[(day, hour)] %}
+    {% if slot.free %}<td><label><input type="radio" name="slot" value="{{ day.isoformat() }}T{{ '%02d'|format(hour) }}" required> free{% if slot.fee %}, late fee {{ slot.fee }} EUR{% endif %}</label></td>{% else %}<td class="full">full</td>{% endif %}
+    {% endfor %}</tr>{% endfor %}
+</table>
+<div class="row"><button>Confirm booking</button></div>
+</form>
+{% endblock %}
