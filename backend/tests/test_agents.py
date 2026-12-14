@@ -10,6 +10,7 @@ pytest.importorskip("playwright", reason="needs the extra called agents")
 
 from tallyclerk.agents.holo import _read
 from tallyclerk.agents.loop import _claim, _what_is_left
+from tallyclerk.agents.report import differences, totals
 from tallyclerk.agents.screen import Action
 
 
@@ -53,3 +54,22 @@ def test_the_agent_hears_what_is_off_and_never_the_right_answer() -> None:
     (left,) = _what_is_left({"lines": [line], "extras": []})
     assert "01/12/2027" in left
     assert "12/01/2027" not in left
+
+
+def test_totals_separate_what_was_said_from_what_was_found() -> None:
+    found = totals(["closed", "closed", "false done", "handed over", "left a mess", "stopped"])
+    assert found["said_done"] == 3
+    assert found["closed"] == 2
+    assert found["runs"] == 6
+
+
+def test_a_run_that_ends_differently_from_the_published_one_is_reported() -> None:
+    def agents(outcome: str) -> dict[str, Any]:
+        return {
+            "agents": [{"id": "macro", "runs": [{"order_id": "AN-101", "arm": "with", "outcome": outcome}]}]
+        }
+
+    assert differences(agents("closed"), agents("closed")) == []
+    assert differences(agents("false done"), agents("closed")) == [
+        "macro AN-101 with: false done, published as closed"
+    ]

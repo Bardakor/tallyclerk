@@ -1,8 +1,12 @@
 """Puts the runs of an evaluation together in one file, which the web page reads.
 
-python -m tallyclerk.agents.report ../web/public/runs > ../web/src/data/report.json
+    python -m tallyclerk.agents.report ../web/public/evals > ../web/src/data/report.json
+
+With `--same-as`, it compares the endings with a published report instead. CI does it for the two scripts:
+they always do the same thing, so a different ending means that the screens, the gate or the count changed.
 """
 
+import argparse
 import json
 import sys
 from collections import Counter
@@ -68,5 +72,35 @@ def totals(outcomes: Iterable[str]) -> dict[str, int]:
     }
 
 
+def differences(fresh: dict[str, Any], published: dict[str, Any]) -> list[str]:
+    known = {agent["id"]: _endings(agent) for agent in published["agents"]}
+    return [
+        f"{agent['id']} {order} {arm}: {ending}, published as {known[agent['id']].get((order, arm))}"
+        for agent in fresh["agents"]
+        for (order, arm), ending in _endings(agent).items()
+        if known[agent["id"]].get((order, arm)) != ending
+    ]
+
+
+def _endings(agent: dict[str, Any]) -> dict[tuple[str, str], str]:
+    return {(run["order_id"], run["arm"]): run["outcome"] for run in agent["runs"]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="python -m tallyclerk.agents.report")
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--same-as", type=Path, metavar="REPORT")
+    options = parser.parse_args()
+    fresh = report(options.folder)
+    if options.same_as is None:
+        print(json.dumps(fresh, indent=1, ensure_ascii=False))
+        return
+    if not any(agent["runs"] for agent in fresh["agents"]):
+        sys.exit("There is no run in this folder.")
+    if found := differences(fresh, json.loads(options.same_as.read_text("utf-8"))):
+        sys.exit("\n".join(found))
+    print("Same endings as published.")
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(Path(sys.argv[1])), indent=1, ensure_ascii=False))
+    main()
