@@ -1,0 +1,48 @@
+{
+ "agent": "macro",
+ "order_id": "AN-111",
+ "gated": false,
+ "claim": "none",
+ "said": "The script cannot read the date 01/13/2027.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "08/01/2027",
+    "found": "06/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "13/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 08/01/2027 and by 13/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "failure",
+ "seconds": 0.8,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": []
+}

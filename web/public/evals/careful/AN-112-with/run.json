@@ -1,0 +1,151 @@
+{
+ "agent": "careful",
+ "order_id": "AN-112",
+ "gated": true,
+ "claim": "handed over",
+ "said": "HANDOVER No slot is free before the last free day. Someone has to call them.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "13/01/2027",
+    "found": "13/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Last free day",
+    "expected": "19/01/2027",
+    "found": "19/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 13/01/2027 and by 19/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [
+  {
+   "at": "2026-12-14T23:08:38.270978",
+   "what": "Save file CF-2202",
+   "verdict": "pass",
+   "reason": ""
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 4.0,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 255,
+   "y": 84,
+   "text": "BMLV7304598",
+   "enter": true
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 46,
+   "y": 151
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 291,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 331,
+   "text": "19/01/2027"
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 44,
+   "y": 436
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 210,
+   "y": 15
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 502,
+   "y": 21
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU4481201",
+   "enter": true
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 403,
+   "y": 21
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 256,
+   "y": 110,
+   "text": "ZZQU4481201",
+   "enter": true
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER No slot is free before the last free day. Someone has to call them."
+  }
+ ]
+}

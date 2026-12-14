@@ -1,0 +1,67 @@
+{
+ "agent": "macro",
+ "order_id": "AN-105",
+ "gated": false,
+ "claim": "none",
+ "said": "The script did not find its button on this screen.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "12/01/2027",
+    "found": "11/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "18/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 12/01/2027 and by 18/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "failure",
+ "seconds": 1.5,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 255,
+   "y": 84,
+   "text": "NVKC551120",
+   "enter": true
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 46,
+   "y": 151
+  }
+ ]
+}

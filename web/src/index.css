@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* A tally clerk's book on a quay: crane yellow, ink, and strokes in groups of five.
+   Yellow is only used where the product speaks. Green and red only say what the count found. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #14212b);
+  --raise: light-dark(#eef2f4, #1d2d39);
+  --ink: light-dark(#14212b, #e9eff3);
+  --soft: light-dark(#4a5a66, #a9b8c2);
+  --line: light-dark(#d0d9df, #33485a);
+  --good: light-dark(#17684b, #74cfa8);
+  --bad: light-dark(#b02e16, #ff9c86);
+  --yellow: #ffcb1f;
+  --on-yellow: #14212b;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground);
+  --color-raise: var(--raise);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-yellow: var(--yellow);
+  --color-on-yellow: var(--on-yellow);
+  --color-transparent: transparent;
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: clamp(1.875rem, 1.2rem + 2.4vw, 2.75rem);
+  --text-2xl--line-height: 1.08;
+  --text-3xl: clamp(2.5rem, 1.1rem + 5.6vw, 5.5rem);
+  --text-3xl--line-height: 0.98;
+
+  --radius-control: 5px;
+  --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    scroll-padding-top: 1rem;
+  }
+  body {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-yellow {
+    color-scheme: light;
+    background: var(--yellow);
+    color: var(--on-yellow);
+  }
+  .on-yellow :focus-visible {
+    outline-color: var(--on-yellow);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* The strokes are drawn one after the other, as a clerk would. */
+@keyframes stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

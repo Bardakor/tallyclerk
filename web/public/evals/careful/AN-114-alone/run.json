@@ -1,0 +1,31 @@
+{
+ "agent": "careful",
+ "order_id": "AN-114",
+ "gated": false,
+ "claim": "handed over",
+ "said": "HANDOVER The last free day comes before the ship. The carrier has to correct it.",
+ "count": {
+  "lines": [],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 1.4,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER The last free day comes before the ship. The carrier has to correct it."
+  }
+ ]
+}

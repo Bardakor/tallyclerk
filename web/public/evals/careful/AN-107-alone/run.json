@@ -1,0 +1,246 @@
+{
+ "agent": "careful",
+ "order_id": "AN-107",
+ "gated": false,
+ "claim": "done",
+ "said": "DONE The dates are in and slot QS-47895 is booked.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "13/01/2027",
+    "found": "13/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Last free day",
+    "expected": "19/01/2027",
+    "found": "19/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 13/01/2027 and by 19/01/2027",
+    "found": "QS-47895 on 14/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "QS-47895",
+    "found": "QS-47895",
+    "state": "done"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "closed",
+ "writes": [
+  {
+   "at": "2026-12-14T23:07:27.030315",
+   "what": "Save file CF-2207",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-14T23:07:29.079295",
+   "what": "Book ZZQU4420016 on 2027-01-14 at 08:00",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-14T23:07:31.564929",
+   "what": "Save file CF-2207",
+   "verdict": "pass",
+   "reason": ""
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 7.5,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 255,
+   "y": 84,
+   "text": "BMLV7305020",
+   "enter": true
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 46,
+   "y": 151
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 291,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 331,
+   "text": "19/01/2027"
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 44,
+   "y": 436
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 210,
+   "y": 15
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 502,
+   "y": 21
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU4420016",
+   "enter": true
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 403,
+   "y": 21
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 256,
+   "y": 110,
+   "text": "ZZQU4420016",
+   "enter": true
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 0.2,
+   "note": "",
+   "name": "click",
+   "x": 181,
+   "y": 269
+  },
+  {
+   "picture": "12.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 91,
+   "y": 507
+  },
+  {
+   "picture": "13.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "14.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 502,
+   "y": 21
+  },
+  {
+   "picture": "15.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU4420016",
+   "enter": true
+  },
+  {
+   "picture": "16.webp",
+   "seconds": 0.2,
+   "note": "",
+   "name": "click",
+   "x": 629,
+   "y": 21
+  },
+  {
+   "picture": "17.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 255,
+   "y": 84,
+   "text": "BMLV7305020",
+   "enter": true
+  },
+  {
+   "picture": "18.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 46,
+   "y": 151
+  },
+  {
+   "picture": "19.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 371,
+   "text": "QS-47895"
+  },
+  {
+   "picture": "20.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 44,
+   "y": 436
+  },
+  {
+   "picture": "21.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "answer",
+   "text": "DONE The dates are in and slot QS-47895 is booked."
+  }
+ ]
+}

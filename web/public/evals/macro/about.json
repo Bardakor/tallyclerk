@@ -1,0 +1,8 @@
+{
+ "agent": "macro",
+ "is_model": false,
+ "model": null,
+ "started": "2026-12-14",
+ "max_steps": 40,
+ "recounts": 2
+}

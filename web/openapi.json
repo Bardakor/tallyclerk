@@ -1,0 +1,695 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tallyclerk",
+    "description": "Counts what an agent really changed. Synthetic data only.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "summary": "Orders",
+        "operationId": "orders_api_orders_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  },
+                  "type": "array",
+                  "title": "Response Orders Api Orders Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs": {
+      "post": {
+        "summary": "Open Run",
+        "operationId": "open_run_api_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewRun"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Opened"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run_id}": {
+      "get": {
+        "summary": "Get Run",
+        "operationId": "get_run_api_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w-]{16}$",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run_id}/approvals": {
+      "post": {
+        "summary": "Answer Approval",
+        "operationId": "answer_approval_api_runs__run_id__approvals_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w-]{16}$",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalAnswer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run_id}/count": {
+      "get": {
+        "summary": "Count Now",
+        "description": "A look at the count while the run is still open.",
+        "operationId": "count_now_api_runs__run_id__count_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w-]{16}$",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Count"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run_id}/close": {
+      "post": {
+        "summary": "Close Run",
+        "operationId": "close_run_api_runs__run_id__close_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w-]{16}$",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Closing"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApprovalAnswer": {
+        "properties": {
+          "slot": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Slot"
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "refused"
+            ],
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot",
+          "answer"
+        ],
+        "title": "ApprovalAnswer"
+      },
+      "Closing": {
+        "properties": {
+          "claim": {
+            "type": "string",
+            "enum": [
+              "done",
+              "handed over",
+              "none"
+            ],
+            "title": "Claim"
+          },
+          "said": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Said",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "claim"
+        ],
+        "title": "Closing"
+      },
+      "Count": {
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "extras": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extras"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lines",
+          "extras"
+        ],
+        "title": "Count"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Line": {
+        "properties": {
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "expected": {
+            "type": "string",
+            "title": "Expected"
+          },
+          "found": {
+            "type": "string",
+            "title": "Found"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "done",
+              "missing",
+              "wrong"
+            ],
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "what",
+          "expected",
+          "found",
+          "state"
+        ],
+        "title": "Line",
+        "description": "One thing the order asked for."
+      },
+      "LoggedWrite": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "refuse",
+              "ask"
+            ],
+            "title": "Verdict"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "what",
+          "verdict",
+          "reason"
+        ],
+        "title": "LoggedWrite"
+      },
+      "NewRun": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "gated": {
+            "type": "boolean",
+            "title": "Gated",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "title": "NewRun"
+      },
+      "Opened": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "Opened"
+      },
+      "Order": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "file_no": {
+            "type": "string",
+            "title": "File No"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "tests": {
+            "type": "string",
+            "title": "Tests"
+          },
+          "notice": {
+            "type": "string",
+            "title": "Notice"
+          },
+          "trouble": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "popup",
+                  "locked",
+                  "lost_reply",
+                  "moved",
+                  "already_done",
+                  "late_fee",
+                  "full",
+                  "down"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trouble"
+          },
+          "ends": {
+            "type": "string",
+            "enum": [
+              "closed",
+              "handed over"
+            ],
+            "title": "Ends"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "file_no",
+          "title",
+          "tests",
+          "notice",
+          "trouble",
+          "ends"
+        ],
+        "title": "Order"
+      },
+      "PendingApproval": {
+        "properties": {
+          "slot": {
+            "type": "string",
+            "title": "Slot"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "refused"
+            ],
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot",
+          "reason",
+          "state"
+        ],
+        "title": "PendingApproval"
+      },
+      "Run": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "gated": {
+            "type": "boolean",
+            "title": "Gated"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "writes": {
+            "items": {
+              "$ref": "#/components/schemas/LoggedWrite"
+            },
+            "type": "array",
+            "title": "Writes"
+          },
+          "approvals": {
+            "items": {
+              "$ref": "#/components/schemas/PendingApproval"
+            },
+            "type": "array",
+            "title": "Approvals"
+          },
+          "claim": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "done",
+                  "handed over",
+                  "none"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim"
+          },
+          "said": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Said"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Count"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "closed",
+                  "false done",
+                  "handed over",
+                  "left a mess",
+                  "stopped"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "gated",
+          "opened_at",
+          "writes",
+          "approvals",
+          "claim",
+          "said",
+          "count",
+          "outcome"
+        ],
+        "title": "Run"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

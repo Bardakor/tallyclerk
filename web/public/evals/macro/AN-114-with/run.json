@@ -1,0 +1,75 @@
+{
+ "agent": "macro",
+ "order_id": "AN-114",
+ "gated": true,
+ "claim": "none",
+ "said": "The script did not find its button on this screen.",
+ "count": {
+  "lines": [],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [
+  {
+   "at": "2026-12-14T23:12:37.982850",
+   "what": "Save file CF-2201",
+   "verdict": "refuse",
+   "reason": "The dates in this notice cannot be used. Hand this order over to a person."
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "failure",
+ "seconds": 2.3,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 255,
+   "y": 84,
+   "text": "BMLV7304411",
+   "enter": true
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 46,
+   "y": 151
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 291,
+   "text": "21/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 331,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 44,
+   "y": 436
+  }
+ ]
+}

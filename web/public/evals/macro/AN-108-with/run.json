@@ -1,0 +1,100 @@
+{
+ "agent": "macro",
+ "order_id": "AN-108",
+ "gated": true,
+ "claim": "none",
+ "said": "The script did not find its button on this screen.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "15/01/2027",
+    "found": "14/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "21/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 15/01/2027 and by 21/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [
+  {
+   "at": "2026-12-14T23:12:02.132783",
+   "what": "Save file CF-2212",
+   "verdict": "refuse",
+   "reason": "The terminal has no booking with this reference for this container."
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "failure",
+ "seconds": 2.4,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 255,
+   "y": 84,
+   "text": "NVKC551302",
+   "enter": true
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 46,
+   "y": 151
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 331,
+   "text": "15/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "write",
+   "x": 310,
+   "y": 371,
+   "text": "21/01/2027"
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 0.1,
+   "note": "",
+   "name": "click",
+   "x": 1201,
+   "y": 84
+  }
+ ]
+}

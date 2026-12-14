@@ -1,0 +1,48 @@
+{
+ "agent": "macro",
+ "order_id": "AN-110",
+ "gated": false,
+ "claim": "none",
+ "said": "The script did not find what it needs in the notice.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "14/01/2027",
+    "found": "14/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Last free day",
+    "expected": "20/01/2027",
+    "found": "20/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 14/01/2027 and by 20/01/2027",
+    "found": "QS-32055 on 18/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "QS-32055",
+    "found": "QS-32055",
+    "state": "done"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "failure",
+ "seconds": 0.9,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": []
+}

@@ -1,0 +1,48 @@
+{
+ "agent": "macro",
+ "order_id": "AN-104",
+ "gated": true,
+ "claim": "none",
+ "said": "The script did not find what it needs in the notice.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "14/01/2027",
+    "found": "13/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "20/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 14/01/2027 and by 20/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "failure",
+ "seconds": 0.9,
+ "usage": {
+  "model_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0
+ },
+ "steps": []
+}
