@@ -119,8 +119,6 @@ def open_run(
     *,
     gated: bool,
     opened_by: str = "local",
-    auto_approve: bool = False,
-    limited: bool = False,
 ) -> str:
     order = all_orders().get(order_id)
     if order is None:

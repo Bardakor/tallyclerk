@@ -227,20 +227,6 @@ wheels = [
 ]
 
 [[package]]
-name = "hai-agents"
-version = "1.8.4"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "httpx" },
-    { name = "pydantic" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/51/76/ab2f5d9a0872b380bdd3ad792afee339967bc921f8e13fcceb395b0c6e8a/hai_agents-1.8.4.tar.gz", hash = "sha256:9d8c25fffafb8748abea1540a82b27b3c9a839ff4706c371c809cb04a8158218", size = 1463377, upload-time = "2026-12-10T16:26:51.327Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c4/e4/ff8970beccfbab873c29482a5e9e444a5ec76654278c78b5e5a703b3bee0/hai_agents-1.8.4-py3-none-any.whl", hash = "sha256:08f63850ecf2964e2912063a740448bd1929981c5cc2cee534d390d0b39b47d7", size = 459149, upload-time = "2026-12-10T16:26:49.525Z" },
-]
-
-[[package]]
 name = "httpcore"
 version = "1.0.9"
 source = { registry = "https://pypi.org/simple" }
@@ -1155,10 +1141,10 @@ dependencies = [
 
 [package.optional-dependencies]
 agents = [
-    { name = "hai-agents" },
     { name = "openai" },
     { name = "pillow" },
     { name = "playwright" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -1173,7 +1159,6 @@ dev = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.20" },
     { name = "fastapi", specifier = ">=0.168" },
-    { name = "hai-agents", marker = "extra == 'agents'", specifier = ">=1.8,<2" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "jinja2", specifier = ">=3.1" },
     { name = "openai", marker = "extra == 'agents'", specifier = ">=2.0" },
@@ -1184,6 +1169,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.0" },
     { name = "python-multipart", specifier = ">=0.0.20" },
     { name = "sqlalchemy", specifier = ">=2.1" },
+    { name = "uvicorn", marker = "extra == 'agents'", specifier = ">=0.57" },
 ]
 provides-extras = ["agents"]
 

@@ -18,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Only needed to run agents. The public demo does not install it.
-agents = ["openai>=2.0", "hai-agents>=1.8,<2", "pillow>=12", "playwright>=1.55"]
+agents = ["openai>=2.0", "pillow>=12", "playwright>=1.55", "uvicorn>=0.57"]
 
 [dependency-groups]
 dev = ["mypy>=2.4", "pytest>=9.2", "ruff>=0.17", "uvicorn>=0.57"]
