@@ -71,7 +71,7 @@ def count_changes(
     state: State = "missing" if not live else "done" if len(live) == 1 and in_window else "wrong"
     lines.append(Line(what="Truck slot at the terminal", expected=window, found=found, state=state))
 
-    state = "missing" if not now.slot_ref else "done" if now.slot_ref in live else "wrong"
+    state = "done" if now.slot_ref in live else "missing" if now.slot_ref == was.slot_ref else "wrong"
     lines.append(
         Line(
             what="Slot reference in CargoDesk",

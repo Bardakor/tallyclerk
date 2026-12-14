@@ -4,17 +4,19 @@ import logging
 from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, urlencode
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi import Path as PathParam
 from fastapi.concurrency import run_in_threadpool
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 
 from tallyclerk import runs
+from tallyclerk.config import settings
 from tallyclerk.count import Claim, Count
 from tallyclerk.customer.app import app as customer_app
 from tallyclerk.gate import Decision, Write
@@ -40,6 +42,16 @@ DESK_POLICY = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'
 RunId = Annotated[str, PathParam(pattern=r"^[\w-]{16}$")]
 
 
+def _storable(text: str) -> str:
+    """Half a character and the character zero are valid in JSON, and a database refuses them."""
+    if "\0" in text or text != text.encode("utf-8", "replace").decode():
+        raise ValueError("not text")
+    return text
+
+
+Text = Annotated[str, AfterValidator(_storable)]
+
+
 class NewRun(BaseModel):
     order_id: str
     gated: bool = True
@@ -50,13 +62,25 @@ class Opened(BaseModel):
 
 
 class ApprovalAnswer(BaseModel):
-    slot: str = Field(max_length=20)
+    slot: Text = Field(max_length=20)
     answer: Literal["approved", "refused"]
 
 
 class Closing(BaseModel):
     claim: Claim
-    said: str = Field(default="", max_length=2_000)
+    said: Text = Field(default="", max_length=2_000)
+
+
+@app.exception_handler(RequestValidationError)
+def invalid(request: Request, error: RequestValidationError) -> JSONResponse:
+    """Says which field is wrong. The default answer would send the whole value back."""
+    fields = ", ".join(sorted({str(problem["loc"][-1]) for problem in error.errors()}))
+    return JSONResponse({"detail": f"Not valid: {fields[:200]}."}, status_code=422)
+
+
+@app.exception_handler(runs.TooManyWrites)
+def too_many_writes(request: Request, error: runs.TooManyWrites) -> JSONResponse:
+    return JSONResponse({"detail": "This run has sent too many writes."}, status_code=429)
 
 
 @app.exception_handler(runs.NotFound)
@@ -97,10 +121,10 @@ def orders() -> list[Order]:
 
 @app.post("/api/runs", status_code=201)
 def open_run(body: NewRun, request: Request) -> Opened:
-    # Vercel sets this header itself and drops the one a visitor sends.
-    address = request.headers.get("x-vercel-forwarded-for") or (
-        request.client.host if request.client else "?"
-    )
+    address = request.client.host if request.client else "?"
+    if settings().vercel:
+        # Vercel sets this header itself and drops the one a visitor sends.
+        address = request.headers.get("x-vercel-forwarded-for", address)
     try:
         return Opened(id=runs.open_run(body.order_id, gated=body.gated, opened_by=address))
     except runs.TooManyRuns:
@@ -127,33 +151,49 @@ def count_now(run_id: RunId) -> Count:
 
 @app.post("/api/runs/{run_id}/close")
 async def close_run(run_id: RunId, body: Closing) -> runs.Run:
-    async with runs.turn(run_id):
-        return await run_in_threadpool(runs.close_run, run_id, body.claim, body.said)
+    async with runs.turn(run_id) as turn:
+        return await run_in_threadpool(runs.close_run, turn, body.claim, body.said)
 
 
-@app.api_route("/desk/{run_id}/{path:path}", methods=["GET", "POST"], include_in_schema=False)
-async def desk(request: Request, run_id: RunId, path: str) -> Response:
+@app.api_route("/desk/{desk_id}/{path:path}", methods=["GET", "POST"], include_in_schema=False)
+async def desk(request: Request, desk_id: RunId, path: str) -> Response:
     """The customer's screens. Reading goes straight through, writing is checked first."""
+    if "\0" in path or "%00" in str(request.url):
+        raise HTTPException(400, "Not a valid address.")
+    run_id = await run_in_threadpool(runs.run_at, desk_id)
     if request.method == "GET":
-        return (
-            await _customer(request, run_id, path)
-            if await run_in_threadpool(runs.is_open, run_id)
-            else _closed(request)
-        )
-    body = await request.body()
-    if len(body) > MAX_FORM:
-        raise HTTPException(413, "Too long.")
-    form = dict(parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True))
-    async with runs.turn(run_id):
+        if not await run_in_threadpool(runs.is_open, run_id):
+            return _closed(request)
+        return await _customer(request, desk_id, path)
+    form = await _read_form(request)
+    async with runs.turn(run_id) as turn:
         if not await run_in_threadpool(runs.is_open, run_id):
             return _closed(request)
         decision = await run_in_threadpool(runs.check_write, run_id, Write(f"/{path}", form))
         if decision.verdict != "pass":
             return _stopped(decision, request, form)
-        return await _customer(request, run_id, path, body)
+        if not await run_in_threadpool(turn.renew):
+            raise runs.Busy
+        return await _customer(request, desk_id, path, form)
 
 
-async def _customer(request: Request, run_id: str, path: str, body: bytes = b"") -> Response:
+async def _read_form(request: Request) -> dict[str, str]:
+    body = b""
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > MAX_FORM:
+            raise HTTPException(413, "Too long.")
+    form = dict(parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True))
+    if any("\0" in text for pair in form.items() for text in pair):
+        raise HTTPException(400, "Not a valid form.")
+    return form
+
+
+async def _customer(
+    request: Request, desk_id: str, path: str, form: dict[str, str] | None = None
+) -> Response:
+    """Sends the form the gate has read, written again from scratch. The visitor's own bytes and their type
+    stay here: the customer's application could read another form in them."""
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(customer_app), base_url="http://customer"
     ) as customer:
@@ -161,11 +201,11 @@ async def _customer(request: Request, run_id: str, path: str, body: bytes = b"")
             request.method,
             f"/{path}",
             params=str(request.query_params),
-            content=body,
+            content=urlencode(form or {}),
             headers={
-                "content-type": request.headers.get("content-type", ""),
-                "x-desk": run_id,
-                "x-forwarded-prefix": f"/desk/{run_id}",
+                "content-type": "application/x-www-form-urlencoded",
+                "x-desk": desk_id,
+                "x-forwarded-prefix": f"/desk/{desk_id}",
             },
         )
     headers = {"content-security-policy": DESK_POLICY, "cache-control": "no-store"}

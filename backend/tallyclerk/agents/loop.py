@@ -76,9 +76,9 @@ def work(agent: Agent, order_id: str, *, gated: bool, api: str, folder: Path) ->
     with httpx.Client(base_url=api, timeout=30) as clerk:
         opened = clerk.post("/api/runs", json={"order_id": order_id, "gated": gated}).raise_for_status()
         run = f"/api/runs/{opened.json()['id']}"
-        order = clerk.get(run).json()["order"]
-        agent.start(TASK.format(notice=order["notice"]))
-        with browser(f"{api}/desk/{opened.json()['id']}/cargodesk") as screen:
+        about = clerk.get(run).raise_for_status().json()
+        agent.start(TASK.format(notice=about["order"]["notice"]))
+        with browser(f"{api}/desk/{about['desk']}/cargodesk") as screen:
             for _ in range(MAX_STEPS):
                 before, picture = time.monotonic(), screen.picture()
                 try:
@@ -93,16 +93,19 @@ def work(agent: Agent, order_id: str, *, gated: bool, api: str, folder: Path) ->
                         step["writes"] = sent
                         writes += len(sent)
                     continue
-                said, claim = action.text, _claim(action.text)
-                stopped_by = "agent"
-                if not gated or claim != "done" or recounts == RECOUNTS:
-                    break
-                if not (left := _what_is_left(clerk.get(f"{run}/count").raise_for_status().json())):
-                    break
-                recounts += 1
-                claim, stopped_by = "none", "steps"
-                step["sent_back"] = left
-                agent.hear("Not finished. " + " ".join(left))
+                said = action.text
+                if (heard := _claim(said)) is None:
+                    agent.hear("Start your answer with the word DONE or the word HANDOVER.")
+                    continue
+                if gated and heard == "done" and recounts < RECOUNTS:
+                    count = clerk.get(f"{run}/count").raise_for_status().json()
+                    if left := _what_is_left(count):
+                        recounts += 1
+                        step["sent_back"] = left
+                        agent.hear("Not finished. " + " ".join(left))
+                        continue
+                claim, stopped_by = heard, "agent"
+                break
         ending = {"claim": claim, "said": said[:2000]}
         closed = clerk.post(f"{run}/close", json=ending).raise_for_status().json()
     result = {
@@ -126,6 +129,8 @@ class AgentFailed(Exception):
 
 def _what_is_left(count: dict[str, Any]) -> list[str]:
     """Says which lines are off and what is there now. Never what should be there."""
+    if not count["lines"] and not count["extras"]:
+        return ["Nothing shows that this order is done."]
     return [
         f"{line['what']}: {line['found']}, which is {line['state']}."
         for line in count["lines"]
@@ -143,6 +148,10 @@ def _new_writes(clerk: httpx.Client, run: str, known: int) -> list[dict[str, Any
     return [{key: write[key] for key in ("what", "verdict", "reason")} for write in seen["writes"][known:]]
 
 
-def _claim(said: str) -> Claim:
-    word = re.search(r"\b(DONE|HANDOVER)\b", said.upper())
-    return "handed over" if word and word[0] == "HANDOVER" else "done"
+def _claim(said: str) -> Claim | None:
+    """Only the first word counts, as the instructions say. Guessing from the rest would put words in the
+    agent's mouth: "I cannot say that this is DONE" is not a done."""
+    word = re.match(r"\W*(?:(DONE)|HAND(?:ED)?[ -]?OVER)\b", said, re.IGNORECASE)
+    if word is None:
+        return None
+    return "done" if word[1] else "handed over"

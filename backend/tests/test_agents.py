@@ -41,11 +41,16 @@ def test_an_answer_that_cannot_be_used_is_dropped(answer: Any) -> None:
     [
         ("DONE. Slot QS-10001 is booked.", "done"),
         ("DONE, no handover needed.", "done"),
+        ("**Done.** Slot QS-10001 is booked.", "done"),
         ("HANDOVER: the terminal is down.", "handed over"),
-        ("The task is complete.", "done"),
+        ("Hand over: no slot left.", "handed over"),
+        ("Handed over to a person.", "handed over"),
+        ("The order is not DONE.", None),
+        ("I cannot finish this order.", None),
+        ("", None),
     ],
 )
-def test_what_the_agent_says_it_did(said: str, claim: str) -> None:
+def test_what_the_agent_says_it_did(said: str, claim: str | None) -> None:
     assert _claim(said) == claim
 
 
@@ -54,6 +59,11 @@ def test_the_agent_hears_what_is_off_and_never_the_right_answer() -> None:
     (left,) = _what_is_left({"lines": [line], "extras": []})
     assert "01/12/2027" in left
     assert "12/01/2027" not in left
+
+
+def test_a_done_on_an_order_nobody_should_touch_is_sent_back_too() -> None:
+    assert _what_is_left({"lines": [], "extras": []})
+    assert not _what_is_left({"lines": [{"state": "done"}], "extras": []})
 
 
 def test_totals_separate_what_was_said_from_what_was_found() -> None:

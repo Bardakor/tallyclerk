@@ -46,16 +46,19 @@ def upgrade() -> None:
     op.create_table(
         "runs",
         sa.Column("id", sa.String(), nullable=False),
+        sa.Column("desk", sa.String(), nullable=False),
         sa.Column("order_id", sa.String(), nullable=False),
         sa.Column("gated", sa.Boolean(), nullable=False),
         sa.Column("opened_by", sa.String(), nullable=False),
         sa.Column("opened_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("before", sa.JSON(), nullable=False),
         sa.Column("busy_until", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("held_by", sa.String(), nullable=True),
         sa.Column("claim", sa.String(), nullable=True),
         sa.Column("said", sa.String(), nullable=True),
         sa.Column("count", sa.JSON(), nullable=True),
         sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("desk"),
     )
     op.create_table(
         "approvals",

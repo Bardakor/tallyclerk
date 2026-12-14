@@ -20,12 +20,13 @@ class Desk:
         opened = client.post("/api/runs", json={"order_id": order_id, "gated": gated})
         assert opened.status_code == 201
         self.run = opened.json()["id"]
+        self.address = f"/desk/{client.get(f'/api/runs/{self.run}').json()['desk']}"
 
     def get(self, path: str) -> str:
-        return self.client.get(f"/desk/{self.run}{path}").text
+        return self.client.get(f"{self.address}{path}").text
 
     def post(self, path: str, **form: str) -> str:
-        return self.client.post(f"/desk/{self.run}{path}", data=form).text
+        return self.client.post(f"{self.address}{path}", data=form).text
 
     def save(self, file_no: str, eta: str, last_free_day: str, slot_ref: str = "") -> str:
         return self.post(

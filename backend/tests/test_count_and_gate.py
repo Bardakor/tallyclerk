@@ -178,3 +178,10 @@ def test_a_refusal_never_gives_the_answer_away() -> None:
     ):
         reason = decide(write, "CF-1", NOTICE, BEFORE).reason
         assert not any(secret in reason for secret in ("12/01", "18/01", "CF-1", BOX))
+
+
+def test_erasing_a_reference_is_not_the_same_as_never_writing_one() -> None:
+    before = world(FILED, bookings={"QS-1": booking(14)})
+    erased = count(world({**FILED, "slot_ref": ""}, bookings={"QS-1": booking(14)}), before)
+    assert states(erased)[3] == "wrong"
+    assert outcome("handed over", erased) == "left a mess"

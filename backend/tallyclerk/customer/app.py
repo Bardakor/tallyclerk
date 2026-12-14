@@ -16,7 +16,7 @@ from sqlalchemy import Row, and_, or_, select, update
 from tallyclerk.customer.data import DAYS, HOURS, TODAY, book, bookings, desks, shipments, slots
 from tallyclerk.db import reading, writing
 
-app = FastAPI(openapi_url=None)
+app = FastAPI(openapi_url=None, redirect_slashes=False)
 pages = Jinja2Templates(Path(__file__).parent / "templates")
 pages.env.filters["day"] = lambda value: f"{value:%d/%m/%Y}" if value else ""
 
@@ -189,6 +189,8 @@ def book_slot(
     container: Annotated[str, Form()] = "",
     slot: Annotated[str, Form()] = "",
 ) -> Response:
+    if desk.trouble == "down":
+        return page(request, "down.html", status=503)
     wanted = {f"{s.day.isoformat()}T{s.hour:02}": s for s in slots(desk.trouble) if s.free}.get(slot)
     if not wanted or not known_container(desk, container):
         return page(request, "terminal.html", message="Pick a free slot, then confirm.")

@@ -14,13 +14,14 @@ from openai.types.chat import ChatCompletionToolParam
 from PIL import Image
 
 from tallyclerk.agents.loop import AgentFailed
-from tallyclerk.agents.screen import HEIGHT, WIDTH, Action, Screen
+from tallyclerk.agents.screen import HEIGHT, SHARPNESS, WIDTH, Action, Screen
 
 SYSTEM = """You use a web browser for a person. At each step you get a screenshot and you call one tool.
 Look at the screenshot before you act: check that the last action did what you wanted.
 Say what you need to remember in the text of your answer, because old screenshots are removed."""
 
 EMPTY_ANSWERS = 3
+TEMPERATURE = 0.8
 
 POSITION = {
     "element": {"type": "string", "description": "Detailed description of the target UI element"},
@@ -88,6 +89,13 @@ class HoloAgent:
         self.pause = 60 / per_minute if per_minute else 0
         self.last_call = 0.0
         self.think = think
+        # Written next to the results, so that a run can be repeated.
+        self.settings = {
+            "temperature": TEMPERATURE,
+            "thinking": think,
+            "pictures_kept": pictures,
+            "picture_width": int(WIDTH * SHARPNESS),
+        }
 
     def start(self, task: str) -> None:
         self.messages: list[Any] = [
@@ -143,7 +151,7 @@ class HoloAgent:
                 messages=self.messages,
                 tools=TOOLS,
                 tool_choice="required",
-                temperature=0.8,
+                temperature=TEMPERATURE,
                 max_tokens=1500,
                 extra_body={"chat_template_kwargs": {"enable_thinking": self.think}},
             )
