@@ -2,12 +2,13 @@
 
 import io
 import os
+import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 
 from PIL import Image
-from playwright.sync_api import Error, Page, sync_playwright
+from playwright.sync_api import Error, Page, Request, sync_playwright
 
 WIDTH, HEIGHT = 1280, 800
 # Pictures are taken sharper than the page. At 1280 wide, a 4B model missed links 16 pixels high; at 1920
@@ -33,6 +34,10 @@ class Action:
 class Screen:
     def __init__(self, page: Page) -> None:
         self.page = page
+        self.loading: set[Request] = set()
+        page.on("request", self.loading.add)
+        page.on("requestfinished", self.loading.discard)
+        page.on("requestfailed", self.loading.discard)
 
     def picture(self) -> Image.Image:
         return Image.open(io.BytesIO(self.page.screenshot())).convert("RGB")
@@ -59,11 +64,19 @@ class Screen:
                     self.page.wait_for_timeout(1_000)
                 case _:
                     return f"There is no tool called {action.name}."
-            self.page.wait_for_timeout(120)
-            self.page.wait_for_load_state("load", timeout=10_000)
+            self._settle()
         except Error as error:
             return f"The browser answered: {error.message.splitlines()[0]}"
         return "Done. Look at the new screenshot."
+
+    def _settle(self) -> None:
+        """Waits for the page the action led to. Without this, the agent can be shown the one before."""
+        self.page.wait_for_timeout(150)
+        end = time.monotonic() + 10
+        while self.loading and time.monotonic() < end:
+            self.page.wait_for_timeout(50)
+        self.page.wait_for_load_state("load", timeout=10_000)
+        self.page.wait_for_timeout(350)  # Long enough for a browser's own messages to be readable.
 
 
 @contextmanager

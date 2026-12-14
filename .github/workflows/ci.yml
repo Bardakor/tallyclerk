@@ -70,6 +70,7 @@ jobs:
           enable-cache: true
       - run: uv sync --all-extras
       - run: uv run playwright install --with-deps --only-shell chromium
+      - run: uv run pytest tests/test_screen.py
       - run: uv run python -m tallyclerk.agents careful --out /tmp/evals/careful
       - run: uv run python -m tallyclerk.agents macro --out /tmp/evals/macro
       - name: The count found the same as in the published runs
