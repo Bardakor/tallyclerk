@@ -8,7 +8,11 @@ import pytest
 
 pytest.importorskip("playwright", reason="needs the extra called agents")
 
-from tallyclerk.agents.holo import _read
+from openai.types.chat import ChatCompletionMessage, ChatCompletionMessageFunctionToolCall
+from openai.types.chat.chat_completion_message_function_tool_call import Function
+from PIL import Image
+
+from tallyclerk.agents.holo import HoloAgent, _read
 from tallyclerk.agents.loop import _claim, _what_is_left
 from tallyclerk.agents.report import differences, totals
 from tallyclerk.agents.screen import Action
@@ -34,6 +38,28 @@ def test_positions_go_from_thousandths_to_pixels_of_the_page() -> None:
 )
 def test_an_answer_that_cannot_be_used_is_dropped(answer: Any) -> None:
     assert _read(answer) is None
+
+
+def test_asking_again_is_another_draw(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A local server repeats itself word for word when the seed is the same."""
+    agent = HoloAgent("test", base_url="http://nowhere", model="none", api_key="none")
+    agent.start("task")
+    seeds = []
+
+    def create(**asked: Any) -> SimpleNamespace:
+        seeds.append(asked["seed"])
+        message = ChatCompletionMessage(role="assistant", content="I will click now.")
+        if len(seeds) == 2:
+            function = Function(name="wait", arguments="{}")
+            message.tool_calls = [
+                ChatCompletionMessageFunctionToolCall(id="1", type="function", function=function)
+            ]
+        return SimpleNamespace(usage=None, choices=[SimpleNamespace(message=message)])
+
+    monkeypatch.setattr(agent.client.chat.completions, "create", create)
+    action, _ = agent.next(None, Image.new("RGB", (8, 8)))  # type: ignore[arg-type]
+    assert action.name == "wait"
+    assert seeds == [0, 1]
 
 
 @pytest.mark.parametrize(

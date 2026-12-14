@@ -6,6 +6,7 @@ Follows H's own guide for agent loops: https://hub.hcompany.ai/models-api/build-
 import base64
 import io
 import json
+import logging
 import time
 from typing import Any
 
@@ -15,6 +16,8 @@ from PIL import Image
 
 from tallyclerk.agents.loop import AgentFailed
 from tallyclerk.agents.screen import HEIGHT, SHARPNESS, WIDTH, Action, Screen
+
+log = logging.getLogger("tallyclerk.agents")
 
 SYSTEM = """You use a web browser for a person. At each step you get a screenshot and you call one tool.
 Look at the screenshot before you act: check that the last action did what you wanted.
@@ -137,6 +140,7 @@ class HoloAgent:
                     }
                 )
                 return action, (message.content or "").strip()
+            log.warning("unusable", extra={"answer": message.model_dump(exclude_none=True)})
         raise AgentFailed(f"No usable action after {EMPTY_ANSWERS} tries.")
 
     def hear(self, text: str) -> None:
@@ -153,6 +157,9 @@ class HoloAgent:
                 tool_choice="required",
                 temperature=TEMPERATURE,
                 max_tokens=1500,
+                # Another draw for each call: with a fixed one, asking again gets the same answer again.
+                # It is the number of the call, so both ways of working an order draw the same numbers.
+                seed=self.counts["model_calls"],
                 extra_body={"chat_template_kwargs": {"enable_thinking": self.think}},
             )
         except APIError as error:
