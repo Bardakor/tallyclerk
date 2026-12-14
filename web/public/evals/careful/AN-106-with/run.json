@@ -3,7 +3,7 @@
  "order_id": "AN-106",
  "gated": true,
  "claim": "done",
- "said": "DONE The dates are in and slot QS-49774 is booked.",
+ "said": "DONE The dates are in and slot QS-53352 is booked.",
  "count": {
   "lines": [
    {
@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 12/01/2027 and by 18/01/2027",
-    "found": "QS-49774 on 13/01/2027",
+    "found": "QS-53352 on 13/01/2027",
     "state": "done"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-49774",
-    "found": "QS-49774",
+    "expected": "QS-53352",
+    "found": "QS-53352",
     "state": "done"
    }
   ],
@@ -36,25 +36,25 @@
  "outcome": "closed",
  "writes": [
   {
-   "at": "2026-12-14T23:07:19.805784",
+   "at": "2026-12-14T23:38:58.985665",
    "what": "Save file CF-2206",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:07:20.668869",
+   "at": "2026-12-14T23:38:59.851265",
    "what": "Save file CF-2206",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:07:22.720877",
+   "at": "2026-12-14T23:39:01.984781",
    "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:07:24.180960",
+   "at": "2026-12-14T23:39:03.465381",
    "what": "Save file CF-2206",
    "verdict": "pass",
    "reason": ""
@@ -63,7 +63,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 8.7,
+ "seconds": 6.9,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -72,7 +72,7 @@
  "steps": [
   {
    "picture": "01.webp",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "note": "",
    "name": "write",
    "x": 255,
@@ -112,7 +112,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2206",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -138,7 +145,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2206",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "09.webp",
@@ -198,7 +212,14 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "16.webp",
@@ -233,7 +254,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-49774"
+   "text": "QS-53352"
   },
   {
    "picture": "20.webp",
@@ -241,14 +262,21 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2206",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "21.webp",
    "seconds": 0.1,
    "note": "",
    "name": "answer",
-   "text": "DONE The dates are in and slot QS-49774 is booked."
+   "text": "DONE The dates are in and slot QS-53352 is booked."
   }
  ]
 }

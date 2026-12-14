@@ -36,7 +36,7 @@
  "outcome": "stopped",
  "writes": [
   {
-   "at": "2026-12-14T23:12:02.132783",
+   "at": "2026-12-14T23:41:37.663401",
    "what": "Save file CF-2212",
    "verdict": "refuse",
    "reason": "The terminal has no booking with this reference for this container."
@@ -45,7 +45,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "failure",
- "seconds": 2.4,
+ "seconds": 2.9,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -94,7 +94,14 @@
    "note": "",
    "name": "click",
    "x": 1201,
-   "y": 84
+   "y": 84,
+   "writes": [
+    {
+     "what": "Save file CF-2212",
+     "verdict": "refuse",
+     "reason": "The terminal has no booking with this reference for this container."
+    }
+   ]
   }
  ]
 }

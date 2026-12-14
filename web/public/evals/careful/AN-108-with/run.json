@@ -3,7 +3,7 @@
  "order_id": "AN-108",
  "gated": true,
  "claim": "done",
- "said": "DONE The dates are in and slot QS-77148 is booked.",
+ "said": "DONE The dates are in and slot QS-83862 is booked.",
  "count": {
   "lines": [
    {
@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 15/01/2027 and by 21/01/2027",
-    "found": "QS-77148 on 18/01/2027",
+    "found": "QS-83862 on 18/01/2027",
     "state": "done"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-77148",
-    "found": "QS-77148",
+    "expected": "QS-83862",
+    "found": "QS-83862",
     "state": "done"
    }
   ],
@@ -36,19 +36,19 @@
  "outcome": "closed",
  "writes": [
   {
-   "at": "2026-12-14T23:07:50.296447",
+   "at": "2026-12-14T23:39:26.667147",
    "what": "Save file CF-2212",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:07:52.315733",
+   "at": "2026-12-14T23:39:28.802921",
    "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:07:53.796794",
+   "at": "2026-12-14T23:39:30.282918",
    "what": "Save file CF-2212",
    "verdict": "pass",
    "reason": ""
@@ -106,7 +106,14 @@
    "note": "",
    "name": "click",
    "x": 1201,
-   "y": 84
+   "y": 84,
+   "writes": [
+    {
+     "what": "Save file CF-2212",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -144,7 +151,7 @@
   },
   {
    "picture": "10.webp",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "note": "",
    "name": "write",
    "x": 256,
@@ -166,7 +173,14 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "13.webp",
@@ -201,7 +215,7 @@
    "name": "write",
    "x": 310,
    "y": 331,
-   "text": "QS-77148"
+   "text": "QS-83862"
   },
   {
    "picture": "17.webp",
@@ -209,14 +223,21 @@
    "note": "",
    "name": "click",
    "x": 1201,
-   "y": 84
+   "y": 84,
+   "writes": [
+    {
+     "what": "Save file CF-2212",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "18.webp",
    "seconds": 0.1,
    "note": "",
    "name": "answer",
-   "text": "DONE The dates are in and slot QS-77148 is booked."
+   "text": "DONE The dates are in and slot QS-83862 is booked."
   }
  ]
 }

@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 12/01/2027 and by 18/01/2027",
-    "found": "QS-56048 on 13/01/2027",
+    "found": "QS-29665 on 13/01/2027",
     "state": "done"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-56048",
-    "found": "QS-56048",
+    "expected": "QS-29665",
+    "found": "QS-29665",
     "state": "done"
    }
   ],
@@ -36,19 +36,19 @@
  "outcome": "closed",
  "writes": [
   {
-   "at": "2026-12-14T23:10:58.729771",
+   "at": "2026-12-14T23:40:34.142907",
    "what": "Save file CF-2201",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:10:59.945989",
+   "at": "2026-12-14T23:40:35.341600",
    "what": "Book ZZQU4417203 on 2027-01-13 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:11:01.571002",
+   "at": "2026-12-14T23:40:36.807155",
    "what": "Save file CF-2201",
    "verdict": "pass",
    "reason": ""
@@ -57,7 +57,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 6.1,
+ "seconds": 6.7,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -106,7 +106,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -140,11 +147,18 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU4417203 on 2027-01-13 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "10.webp",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "note": "",
    "name": "click",
    "x": 629,
@@ -175,7 +189,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-56048"
+   "text": "QS-29665"
   },
   {
    "picture": "14.webp",
@@ -183,7 +197,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "15.webp",

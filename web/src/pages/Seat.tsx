@@ -102,7 +102,7 @@ function Working({ run, onMove }: { run: Run; onMove: () => void }) {
       <iframe
         // Every page the customer's app shows fires this, so the log is read again right after each write.
         onLoad={onMove}
-        src={`/desk/${run.id}/cargodesk`}
+        src={`/desk/${run.desk}/cargodesk`}
         title="The customer's screens"
         sandbox="allow-forms allow-same-origin"
         className="border-line h-[80dvh] w-full border-y bg-white lg:row-span-2 lg:h-full lg:border-y-0 lg:border-l"

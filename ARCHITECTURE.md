@@ -41,11 +41,12 @@ sequenceDiagram
   participant G as Gate
   participant D as Database
   participant C as Customer's app
-  A->>G: POST /desk/{run}/quayslot/book
+  A->>G: POST /desk/{desk}/quayslot/book
   G->>D: hold the run
   G->>D: read the data as it is now
   alt allowed
-    G->>C: the same form
+    G->>G: still holding the run?
+    G->>C: the form that was checked, written again
     C->>D: write
     C-->>A: the customer's page
   else not part of the order, or wrong
@@ -56,6 +57,12 @@ sequenceDiagram
   end
   G->>D: log the decision, let the run go
 ```
+
+The customer's application never receives the visitor's own bytes. It once did, and a body that read as one form for the gate
+and as another for the application went straight through. [`test_attacks.py`](backend/tests/test_attacks.py) keeps that one and the others.
+
+A run has two names. The agent gets the `desk`, which opens the customer's screens and nothing else. The run's own `id` can
+approve a fee, read the count and close the order, so the agent never sees it.
 
 A refusal is a page and not an error code, because an agent that works on screens can only read a page.
 
@@ -76,7 +83,7 @@ For a handover, "agrees" means that nothing wrong was left behind. The work does
 [`agents/loop.py`](backend/tallyclerk/agents/loop.py) takes a picture, asks for one action, carries it out, and
 repeats, forty times at most. It follows [H's guide](https://hub.hcompany.ai/models-api/build-an-agent/function-calling):
 positions in thousandths of the picture, one tool call at a time, old pictures removed. The browser can only reach the
-address of the run. Two things differ between the two ways of running:
+address of the desk. Two things differ between the two ways of running:
 
 | | On its own | With Tallyclerk |
 | --- | --- | --- |

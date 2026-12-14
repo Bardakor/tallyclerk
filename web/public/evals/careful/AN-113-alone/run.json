@@ -36,7 +36,7 @@
  "outcome": "handed over",
  "writes": [
   {
-   "at": "2026-12-14T23:08:42.271206",
+   "at": "2026-12-14T23:40:14.283149",
    "what": "Save file CF-2205",
    "verdict": "pass",
    "reason": ""
@@ -94,7 +94,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2205",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",

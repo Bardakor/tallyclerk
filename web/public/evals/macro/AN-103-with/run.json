@@ -36,7 +36,7 @@
  "outcome": "stopped",
  "writes": [
   {
-   "at": "2026-12-14T23:11:24.625039",
+   "at": "2026-12-14T23:40:57.683441",
    "what": "Save file CF-2204",
    "verdict": "refuse",
    "reason": "The arrival date you typed is not the one in the notice. Read it again."
@@ -45,7 +45,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "failure",
- "seconds": 2.5,
+ "seconds": 3.1,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -94,7 +94,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2204",
+     "verdict": "refuse",
+     "reason": "The arrival date you typed is not the one in the notice. Read it again."
+    }
+   ]
   }
  ]
 }

@@ -250,6 +250,8 @@ export interface components {
         Run: {
             /** Id */
             id: string;
+            /** Desk */
+            desk: string;
             order: components["schemas"]["Order"];
             /** Gated */
             gated: boolean;

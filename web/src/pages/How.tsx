@@ -31,6 +31,10 @@ const CHOICES = [
     text: 'A refusal says "the arrival date you typed is not the one in the notice". If it gave the right date, the agent would only copy it, and nobody would know whether it can read.',
   },
   {
+    title: 'The agent gets one address, and only that',
+    text: "The address opens the customer's screens for one order. It cannot approve a fee, read what the count expects, or open another order.",
+  },
+  {
     title: 'Refusals are pages, not error codes',
     text: 'An agent that works on screens can only read a screen. So the gate answers with a page it can look at, and a button that leads back.',
   },
@@ -79,8 +83,9 @@ export function Component() {
         </p>
         <p>
           The model only gets screenshots. Two scripts do the same orders as a control: one that checks
-          everything, and one that always says done. In the recorded runs nobody sits at the approval
-          screen, so a fee is always approved.
+          every screen, and one that repeats its gestures and says done when it gets to the end. In the
+          recorded runs nobody sits at the approval screen: with Tallyclerk a fee is always approved, and on
+          its own the agent has nobody to ask.
         </p>
       </div>
 

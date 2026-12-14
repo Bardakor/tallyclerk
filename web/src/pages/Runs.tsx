@@ -21,7 +21,7 @@ const ABOUT: Record<string, string> = {
   careful:
     'A script that checks every screen. No model. It shows that the orders can be finished, and that the count does not complain when the work is right.',
   macro:
-    'A script that repeats the same gestures and always says done. No model. It is wrong on purpose, to show that the count notices.',
+    'A script that repeats the same gestures, never reads what comes back, and says done when it gets to the end. No model. It is wrong on purpose, to show that the count notices.',
 }
 
 export function Component() {

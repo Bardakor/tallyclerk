@@ -11,7 +11,7 @@
  "outcome": "stopped",
  "writes": [
   {
-   "at": "2026-12-14T23:12:37.982850",
+   "at": "2026-12-14T23:42:21.503157",
    "what": "Save file CF-2201",
    "verdict": "refuse",
    "reason": "The dates in this notice cannot be used. Hand this order over to a person."
@@ -69,7 +69,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "refuse",
+     "reason": "The dates in this notice cannot be used. Hand this order over to a person."
+    }
+   ]
   }
  ]
 }

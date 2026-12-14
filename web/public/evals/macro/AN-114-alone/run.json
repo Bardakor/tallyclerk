@@ -9,26 +9,26 @@
   "extras": [
    "CF-2201: eta went from 09/01/2027 to 21/01/2027",
    "CF-2201: last free day went from empty to 18/01/2027",
-   "CF-2201: slot ref went from empty to QS-11898",
-   "QS-11898: slot booked for ZZQU4417203"
+   "CF-2201: slot ref went from empty to QS-48866",
+   "QS-48866: slot booked for ZZQU4417203"
   ]
  },
  "outcome": "false done",
  "writes": [
   {
-   "at": "2026-12-14T23:12:32.930473",
+   "at": "2026-12-14T23:42:16.506639",
    "what": "Save file CF-2201",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:12:34.131926",
+   "at": "2026-12-14T23:42:17.707560",
    "what": "Book ZZQU4417203 on 2027-01-22 at 11:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:12:35.631124",
+   "at": "2026-12-14T23:42:19.142325",
    "what": "Save file CF-2201",
    "verdict": "pass",
    "reason": ""
@@ -37,7 +37,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 5.1,
+ "seconds": 5.3,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -86,7 +86,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -120,7 +127,14 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU4417203 on 2027-01-22 at 11:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "10.webp",
@@ -155,7 +169,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-11898"
+   "text": "QS-48866"
   },
   {
    "picture": "14.webp",
@@ -163,7 +177,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "15.webp",

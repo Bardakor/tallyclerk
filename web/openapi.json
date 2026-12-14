@@ -553,6 +553,10 @@
             "type": "string",
             "title": "Id"
           },
+          "desk": {
+            "type": "string",
+            "title": "Desk"
+          },
           "order": {
             "$ref": "#/components/schemas/Order"
           },
@@ -638,6 +642,7 @@
         "type": "object",
         "required": [
           "id",
+          "desk",
           "order",
           "gated",
           "opened_at",

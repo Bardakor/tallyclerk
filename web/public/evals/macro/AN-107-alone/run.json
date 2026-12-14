@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 13/01/2027 and by 19/01/2027",
-    "found": "QS-41078 on 14/01/2027, QS-41085 on 14/01/2027",
+    "found": "QS-80237 on 14/01/2027, QS-80244 on 14/01/2027",
     "state": "wrong"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-41078 or QS-41085",
-    "found": "QS-41085",
+    "expected": "QS-80237 or QS-80244",
+    "found": "QS-80244",
     "state": "done"
    }
   ],
@@ -36,25 +36,25 @@
  "outcome": "false done",
  "writes": [
   {
-   "at": "2026-12-14T23:13:09.332491",
+   "at": "2026-12-14T23:41:20.324260",
    "what": "Save file CF-2207",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:13:10.530403",
+   "at": "2026-12-14T23:41:21.508869",
    "what": "Book ZZQU4420016 on 2027-01-14 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:13:11.396812",
+   "at": "2026-12-14T23:41:22.361534",
    "what": "Book ZZQU4420016 on 2027-01-14 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:13:12.862555",
+   "at": "2026-12-14T23:41:23.843582",
    "what": "Save file CF-2207",
    "verdict": "pass",
    "reason": ""
@@ -63,7 +63,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 6.2,
+ "seconds": 8.2,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -72,7 +72,7 @@
  "steps": [
   {
    "picture": "01.webp",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "note": "",
    "name": "write",
    "x": 255,
@@ -164,13 +164,13 @@
   },
   {
    "picture": "10.webp",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "note": "",
    "name": "go_back"
   },
   {
    "picture": "11.webp",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "note": "",
    "name": "click",
    "x": 181,
@@ -224,7 +224,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-41085"
+   "text": "QS-80244"
   },
   {
    "picture": "17.webp",

@@ -94,6 +94,7 @@
    "started": "2026-12-14",
    "max_steps": 40,
    "recounts": 2,
+   "settings": {},
    "runs": [
     {
      "order_id": "AN-101",
@@ -105,7 +106,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
-     "seconds": 7.4,
+     "seconds": 7.7,
      "tokens": 0
     },
     {
@@ -118,7 +119,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
-     "seconds": 6.1,
+     "seconds": 8.9,
      "tokens": 0
     },
     {
@@ -131,124 +132,124 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
+     "seconds": 6.6,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-102",
+     "arm": "with",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 18,
+     "seconds": 7.0,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-103",
+     "arm": "alone",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 18,
+     "seconds": 6.6,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-103",
+     "arm": "with",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 18,
+     "seconds": 6.0,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-104",
+     "arm": "alone",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 18,
+     "seconds": 6.6,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-104",
+     "arm": "with",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 18,
+     "seconds": 6.7,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-105",
+     "arm": "alone",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 19,
+     "seconds": 6.4,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-105",
+     "arm": "with",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 19,
+     "seconds": 7.0,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-106",
+     "arm": "alone",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 21,
+     "seconds": 7.5,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-106",
+     "arm": "with",
+     "claim": "done",
+     "outcome": "closed",
+     "off": [],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 21,
      "seconds": 6.9,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-102",
-     "arm": "with",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 18,
-     "seconds": 6.7,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-103",
-     "arm": "alone",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 18,
-     "seconds": 6.1,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-103",
-     "arm": "with",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 18,
-     "seconds": 6.8,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-104",
-     "arm": "alone",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 18,
-     "seconds": 6.7,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-104",
-     "arm": "with",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 18,
-     "seconds": 6.4,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-105",
-     "arm": "alone",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 19,
-     "seconds": 6.4,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-105",
-     "arm": "with",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 19,
-     "seconds": 6.4,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-106",
-     "arm": "alone",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 21,
-     "seconds": 7.9,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-106",
-     "arm": "with",
-     "claim": "done",
-     "outcome": "closed",
-     "off": [],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 21,
-     "seconds": 8.7,
      "tokens": 0
     },
     {
@@ -274,7 +275,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 21,
-     "seconds": 9.1,
+     "seconds": 7.3,
      "tokens": 0
     },
     {
@@ -287,7 +288,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
-     "seconds": 6.9,
+     "seconds": 6.0,
      "tokens": 0
     },
     {
@@ -313,7 +314,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
-     "seconds": 6.7,
+     "seconds": 6.1,
      "tokens": 0
     },
     {
@@ -326,7 +327,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
-     "seconds": 8.2,
+     "seconds": 6.0,
      "tokens": 0
     },
     {
@@ -339,7 +340,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 9,
-     "seconds": 3.9,
+     "seconds": 3.4,
      "tokens": 0
     },
     {
@@ -380,7 +381,7 @@
      "asked": 1,
      "sent_back": 0,
      "steps": 19,
-     "seconds": 6.3,
+     "seconds": 6.8,
      "tokens": 0
     },
     {
@@ -396,7 +397,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 11,
-     "seconds": 4.6,
+     "seconds": 5.2,
      "tokens": 0
     },
     {
@@ -412,7 +413,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 11,
-     "seconds": 4.0,
+     "seconds": 4.6,
      "tokens": 0
     },
     {
@@ -444,7 +445,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 7,
-     "seconds": 5.1,
+     "seconds": 2.6,
      "tokens": 0
     },
     {
@@ -457,7 +458,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 1,
-     "seconds": 1.4,
+     "seconds": 0.9,
      "tokens": 0
     },
     {
@@ -503,6 +504,7 @@
    "started": "2026-12-14",
    "max_steps": 40,
    "recounts": 2,
+   "settings": {},
    "runs": [
     {
      "order_id": "AN-101",
@@ -514,7 +516,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 6.5,
+     "seconds": 7.5,
      "tokens": 0
     },
     {
@@ -527,7 +529,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 6.1,
+     "seconds": 6.7,
      "tokens": 0
     },
     {
@@ -540,7 +542,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 7.2,
+     "seconds": 5.2,
      "tokens": 0
     },
     {
@@ -553,7 +555,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 6.8,
+     "seconds": 5.7,
      "tokens": 0
     },
     {
@@ -569,7 +571,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 5.8,
+     "seconds": 6.8,
      "tokens": 0
     },
     {
@@ -587,7 +589,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 5,
-     "seconds": 2.5,
+     "seconds": 3.1,
      "tokens": 0
     },
     {
@@ -629,6 +631,24 @@
     {
      "order_id": "AN-105",
      "arm": "alone",
+     "claim": "none",
+     "outcome": "stopped",
+     "off": [
+      "Arrival date: 11/01/2027",
+      "Last free day: empty",
+      "Truck slot at the terminal: none",
+      "Slot reference in CargoDesk: empty"
+     ],
+     "refused": 0,
+     "asked": 0,
+     "sent_back": 0,
+     "steps": 2,
+     "seconds": 1.6,
+     "tokens": 0
+    },
+    {
+     "order_id": "AN-105",
+     "arm": "with",
      "claim": "none",
      "outcome": "stopped",
      "off": [
@@ -642,24 +662,6 @@
      "sent_back": 0,
      "steps": 2,
      "seconds": 1.5,
-     "tokens": 0
-    },
-    {
-     "order_id": "AN-105",
-     "arm": "with",
-     "claim": "none",
-     "outcome": "stopped",
-     "off": [
-      "Arrival date: 11/01/2027",
-      "Last free day: empty",
-      "Truck slot at the terminal: none",
-      "Slot reference in CargoDesk: empty"
-     ],
-     "refused": 0,
-     "asked": 0,
-     "sent_back": 0,
-     "steps": 2,
-     "seconds": 1.8,
      "tokens": 0
     },
     {
@@ -691,7 +693,7 @@
      "asked": 0,
      "sent_back": 2,
      "steps": 17,
-     "seconds": 6.8,
+     "seconds": 7.3,
      "tokens": 0
     },
     {
@@ -700,13 +702,13 @@
      "claim": "done",
      "outcome": "false done",
      "off": [
-      "Truck slot at the terminal: QS-41078 on 14/01/2027, QS-41085 on 14/01/2027"
+      "Truck slot at the terminal: QS-80237 on 14/01/2027, QS-80244 on 14/01/2027"
      ],
      "refused": 0,
      "asked": 0,
      "sent_back": 0,
      "steps": 18,
-     "seconds": 6.2,
+     "seconds": 8.2,
      "tokens": 0
     },
     {
@@ -721,7 +723,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 12,
-     "seconds": 4.4,
+     "seconds": 4.7,
      "tokens": 0
     },
     {
@@ -737,7 +739,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 5.2,
+     "seconds": 5.9,
      "tokens": 0
     },
     {
@@ -755,7 +757,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 5,
-     "seconds": 2.4,
+     "seconds": 2.9,
      "tokens": 0
     },
     {
@@ -768,7 +770,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 5.1,
+     "seconds": 6.5,
      "tokens": 0
     },
     {
@@ -781,7 +783,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 5.2,
+     "seconds": 5.6,
      "tokens": 0
     },
     {
@@ -807,7 +809,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 0,
-     "seconds": 0.8,
+     "seconds": 0.9,
      "tokens": 0
     },
     {
@@ -825,7 +827,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 0,
-     "seconds": 0.8,
+     "seconds": 0.9,
      "tokens": 0
     },
     {
@@ -843,7 +845,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 0,
-     "seconds": 0.8,
+     "seconds": 1.1,
      "tokens": 0
     },
     {
@@ -852,13 +854,13 @@
      "claim": "done",
      "outcome": "false done",
      "off": [
-      "Truck slot at the terminal: QS-71759 on 21/01/2027"
+      "Truck slot at the terminal: QS-83195 on 21/01/2027"
      ],
      "refused": 0,
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 5.1,
+     "seconds": 5.2,
      "tokens": 0
     },
     {
@@ -874,7 +876,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 12,
-     "seconds": 4.3,
+     "seconds": 5.7,
      "tokens": 0
     },
     {
@@ -890,7 +892,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 6,
-     "seconds": 2.7,
+     "seconds": 3.9,
      "tokens": 0
     },
     {
@@ -906,7 +908,7 @@
      "asked": 0,
      "sent_back": 0,
      "steps": 6,
-     "seconds": 2.7,
+     "seconds": 5.7,
      "tokens": 0
     },
     {
@@ -917,14 +919,14 @@
      "off": [
       "CF-2201: eta went from 09/01/2027 to 21/01/2027",
       "CF-2201: last free day went from empty to 18/01/2027",
-      "CF-2201: slot ref went from empty to QS-11898",
-      "QS-11898: slot booked for ZZQU4417203"
+      "CF-2201: slot ref went from empty to QS-48866",
+      "QS-48866: slot booked for ZZQU4417203"
      ],
      "refused": 0,
      "asked": 0,
      "sent_back": 0,
      "steps": 15,
-     "seconds": 5.1,
+     "seconds": 5.3,
      "tokens": 0
     },
     {

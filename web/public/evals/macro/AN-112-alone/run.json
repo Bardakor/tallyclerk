@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 13/01/2027 and by 19/01/2027",
-    "found": "QS-71759 on 21/01/2027",
+    "found": "QS-83195 on 21/01/2027",
     "state": "wrong"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-71759",
-    "found": "QS-71759",
+    "expected": "QS-83195",
+    "found": "QS-83195",
     "state": "done"
    }
   ],
@@ -36,19 +36,19 @@
  "outcome": "false done",
  "writes": [
   {
-   "at": "2026-12-14T23:12:18.081929",
+   "at": "2026-12-14T23:41:55.858394",
    "what": "Save file CF-2202",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:12:19.265063",
+   "at": "2026-12-14T23:41:57.033045",
    "what": "Book ZZQU4481201 on 2027-01-21 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:12:20.814118",
+   "at": "2026-12-14T23:41:58.510768",
    "what": "Save file CF-2202",
    "verdict": "pass",
    "reason": ""
@@ -57,7 +57,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 5.1,
+ "seconds": 5.2,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -106,7 +106,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2202",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -140,7 +147,14 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU4481201 on 2027-01-21 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "10.webp",
@@ -152,7 +166,7 @@
   },
   {
    "picture": "11.webp",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "note": "",
    "name": "write",
    "x": 255,
@@ -175,7 +189,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-71759"
+   "text": "QS-83195"
   },
   {
    "picture": "14.webp",
@@ -183,7 +197,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2202",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "15.webp",

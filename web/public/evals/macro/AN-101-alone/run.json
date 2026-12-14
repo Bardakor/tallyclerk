@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 12/01/2027 and by 18/01/2027",
-    "found": "QS-27294 on 13/01/2027",
+    "found": "QS-61618 on 13/01/2027",
     "state": "done"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-27294",
-    "found": "QS-27294",
+    "expected": "QS-61618",
+    "found": "QS-61618",
     "state": "done"
    }
   ],
@@ -36,19 +36,19 @@
  "outcome": "closed",
  "writes": [
   {
-   "at": "2026-12-14T23:10:53.427845",
+   "at": "2026-12-14T23:40:26.597737",
    "what": "Save file CF-2201",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:10:54.626493",
+   "at": "2026-12-14T23:40:27.816102",
    "what": "Book ZZQU4417203 on 2027-01-13 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:10:56.089413",
+   "at": "2026-12-14T23:40:29.380667",
    "what": "Save file CF-2201",
    "verdict": "pass",
    "reason": ""
@@ -57,7 +57,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 6.5,
+ "seconds": 7.5,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -106,7 +106,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -140,7 +147,14 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU4417203 on 2027-01-13 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "10.webp",
@@ -175,7 +189,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-27294"
+   "text": "QS-61618"
   },
   {
    "picture": "14.webp",
@@ -183,7 +197,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2201",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "15.webp",

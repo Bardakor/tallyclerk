@@ -36,7 +36,7 @@
  "outcome": "handed over",
  "writes": [
   {
-   "at": "2026-12-14T23:08:45.140711",
+   "at": "2026-12-14T23:40:16.983854",
    "what": "Save file CF-2205",
    "verdict": "pass",
    "reason": ""
@@ -45,7 +45,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 5.1,
+ "seconds": 2.6,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -54,7 +54,7 @@
  "steps": [
   {
    "picture": "01.webp",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "note": "",
    "name": "write",
    "x": 255,
@@ -94,7 +94,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2205",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",

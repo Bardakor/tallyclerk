@@ -13,7 +13,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 1.4,
+ "seconds": 0.9,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,

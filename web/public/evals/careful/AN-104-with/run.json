@@ -3,7 +3,7 @@
  "order_id": "AN-104",
  "gated": true,
  "claim": "done",
- "said": "DONE The dates are in and slot QS-11507 is booked.",
+ "said": "DONE The dates are in and slot QS-33747 is booked.",
  "count": {
   "lines": [
    {
@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 14/01/2027 and by 20/01/2027",
-    "found": "QS-11507 on 15/01/2027",
+    "found": "QS-33747 on 15/01/2027",
     "state": "done"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-11507",
-    "found": "QS-11507",
+    "expected": "QS-33747",
+    "found": "QS-33747",
     "state": "done"
    }
   ],
@@ -36,19 +36,19 @@
  "outcome": "closed",
  "writes": [
   {
-   "at": "2026-12-14T23:06:50.911888",
+   "at": "2026-12-14T23:38:32.158169",
    "what": "Save file CF-2209",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:06:53.344107",
+   "at": "2026-12-14T23:38:34.230261",
    "what": "Book ZZQU7033185 on 2027-01-15 at 08:00",
    "verdict": "pass",
    "reason": ""
   },
   {
-   "at": "2026-12-14T23:06:54.855621",
+   "at": "2026-12-14T23:38:35.740472",
    "what": "Save file CF-2209",
    "verdict": "pass",
    "reason": ""
@@ -57,7 +57,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "agent",
- "seconds": 6.4,
+ "seconds": 6.7,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -106,7 +106,14 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2209",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "06.webp",
@@ -136,7 +143,7 @@
   },
   {
    "picture": "09.webp",
-   "seconds": 0.3,
+   "seconds": 0.1,
    "note": "",
    "name": "click",
    "x": 403,
@@ -166,7 +173,14 @@
    "note": "",
    "name": "click",
    "x": 91,
-   "y": 507
+   "y": 507,
+   "writes": [
+    {
+     "what": "Book ZZQU7033185 on 2027-01-15 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "13.webp",
@@ -201,7 +215,7 @@
    "name": "write",
    "x": 310,
    "y": 371,
-   "text": "QS-11507"
+   "text": "QS-33747"
   },
   {
    "picture": "17.webp",
@@ -209,14 +223,21 @@
    "note": "",
    "name": "click",
    "x": 44,
-   "y": 436
+   "y": 436,
+   "writes": [
+    {
+     "what": "Save file CF-2209",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
   },
   {
    "picture": "18.webp",
    "seconds": 0.1,
    "note": "",
    "name": "answer",
-   "text": "DONE The dates are in and slot QS-11507 is booked."
+   "text": "DONE The dates are in and slot QS-33747 is booked."
   }
  ]
 }

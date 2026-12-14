@@ -38,7 +38,7 @@
  "approvals": [],
  "recounts": 0,
  "stopped_by": "failure",
- "seconds": 1.5,
+ "seconds": 1.6,
  "usage": {
   "model_calls": 0,
   "tokens_in": 0,
@@ -47,7 +47,7 @@
  "steps": [
   {
    "picture": "01.webp",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "note": "",
    "name": "write",
    "x": 255,

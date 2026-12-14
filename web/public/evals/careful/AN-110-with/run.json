@@ -3,7 +3,7 @@
  "order_id": "AN-110",
  "gated": true,
  "claim": "done",
- "said": "DONE The dates are in and slot QS-87447 is booked.",
+ "said": "DONE The dates are in and slot QS-21617 is booked.",
  "count": {
   "lines": [
    {
@@ -21,13 +21,13 @@
    {
     "what": "Truck slot at the terminal",
     "expected": "one, after 14/01/2027 and by 20/01/2027",
-    "found": "QS-87447 on 18/01/2027",
+    "found": "QS-21617 on 18/01/2027",
     "state": "done"
    },
    {
     "what": "Slot reference in CargoDesk",
-    "expected": "QS-87447",
-    "found": "QS-87447",
+    "expected": "QS-21617",
+    "found": "QS-21617",
     "state": "done"
    }
   ],
@@ -120,7 +120,7 @@
    "seconds": 0.1,
    "note": "",
    "name": "answer",
-   "text": "DONE The dates are in and slot QS-87447 is booked."
+   "text": "DONE The dates are in and slot QS-21617 is booked."
   }
  ]
 }
