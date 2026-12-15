@@ -8,6 +8,7 @@ python -m tallyclerk.agents local --model NAME --base-url URL --out ../evals/loc
 import argparse
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -20,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from playwright.sync_api import Error as PlaywrightError
 
 from tallyclerk.agents.holo import HoloAgent
 from tallyclerk.agents.loop import MAX_STEPS, RECOUNTS, Agent, work
@@ -61,8 +63,18 @@ def main() -> None:
                 folder = options.out / f"{order_id}-{arm}"
                 if (folder / "run.json").exists():
                     continue  # Already done: a long evaluation can be stopped and taken up again.
-                result = work(agent, order_id, gated=ARMS[arm], api=api, folder=folder)
-                print(f"{order_id} {arm:5} said {result['claim']:11} -> {result['outcome']}", flush=True)
+                for attempt in (1, 2):
+                    try:
+                        result = work(agent, order_id, gated=ARMS[arm], api=api, folder=folder)
+                    except PlaywrightError as error:
+                        # The browser itself went away. Nothing the agent did, so the run is not kept.
+                        shutil.rmtree(folder)
+                        print(f"{order_id} {arm:5} browser failed ({error.message[:80]}), try {attempt}")
+                        continue
+                    print(
+                        f"{order_id} {arm:5} said {result['claim']:11} -> {result['outcome']}", flush=True
+                    )
+                    break
 
 
 def _same_evaluation(file: Path, about: dict[str, Any]) -> None:
