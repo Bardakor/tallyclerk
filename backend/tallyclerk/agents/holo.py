@@ -83,8 +83,14 @@ class HoloAgent:
         per_minute: int = 0,
         pictures: int = 3,
         think: bool = True,
+        keep_reasoning: bool = False,
     ) -> None:
-        """H advises to keep the last three pictures. A laptop has memory for one."""
+        """H advises to keep the last three pictures. A laptop has memory for one.
+
+        H's server leaves the text of an answer empty and puts what the model knows in its reasoning,
+        which H advises to drop. With `keep_reasoning`, the reasoning is kept as the text instead,
+        so that a reference read on a screenshot is still known once the screenshot is gone.
+        """
         self.name = name
         self.model = model
         self.pictures = pictures
@@ -92,11 +98,13 @@ class HoloAgent:
         self.pause = 60 / per_minute if per_minute else 0
         self.last_call = 0.0
         self.think = think
+        self.keep_reasoning = keep_reasoning
         # Written next to the results, so that a run can be repeated.
         self.settings = {
             "temperature": TEMPERATURE,
             "thinking": think,
             "pictures_kept": pictures,
+            "reasoning_kept": keep_reasoning,
             "picture_width": int(WIDTH * SHARPNESS),
         }
 
@@ -132,15 +140,18 @@ class HoloAgent:
             if message and message.tool_calls and (action := _read(message.tool_calls[0])):
                 call = message.tool_calls[0]
                 self.call_id = call.id
+                note = message.content or ""
+                if self.keep_reasoning and not note.strip():
+                    note = (message.model_extra or {}).get("reasoning") or ""
                 # Only the first call is kept: the next one would be about a screen that has changed.
                 self.messages.append(
                     {
                         "role": "assistant",
-                        "content": message.content or "",
+                        "content": note,
                         "tool_calls": [call.model_dump(exclude_none=True)],
                     }
                 )
-                return action, (message.content or "").strip()
+                return action, note.strip()
             answer = message.model_dump(exclude_none=True) if message else "refused by the server"
             log.warning("unusable", extra={"answer": answer})
         raise AgentFailed(f"No usable action after {EMPTY_ANSWERS} tries.")

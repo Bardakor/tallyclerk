@@ -86,6 +86,28 @@ def test_an_answer_the_server_could_not_read_is_asked_again(monkeypatch: pytest.
     assert seeds == [0, 1]
 
 
+@pytest.mark.parametrize(("keep", "kept"), [(False, ""), (True, "Booked: reference QS-17635.")])
+def test_the_reasoning_is_kept_as_the_note_only_when_asked(
+    monkeypatch: pytest.MonkeyPatch, keep: bool, kept: str
+) -> None:
+    """H's server leaves the text empty and puts what the model knows in its reasoning."""
+    agent = HoloAgent("test", base_url="http://nowhere", model="none", api_key="none", keep_reasoning=keep)
+    agent.start("task")
+
+    def create(**asked: Any) -> SimpleNamespace:
+        function = Function(name="wait", arguments="{}")
+        call = ChatCompletionMessageFunctionToolCall(id="1", type="function", function=function)
+        message = ChatCompletionMessage(
+            role="assistant", content="", tool_calls=[call], reasoning="Booked: reference QS-17635.\n"
+        )
+        return SimpleNamespace(usage=None, choices=[SimpleNamespace(message=message)])
+
+    monkeypatch.setattr(agent.client.chat.completions, "create", create)
+    _, note = agent.next(None, Image.new("RGB", (8, 8)))  # type: ignore[arg-type]
+    assert note == kept
+    assert agent.messages[-1]["content"].strip() == kept
+
+
 @pytest.mark.parametrize(
     ("said", "claim"),
     [

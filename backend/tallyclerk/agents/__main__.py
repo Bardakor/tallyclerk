@@ -2,6 +2,7 @@
 
 python -m tallyclerk.agents careful --out ../evals/careful
 python -m tallyclerk.agents holo --out ../evals/holo          (needs HAI_API_KEY)
+python -m tallyclerk.agents holo --keep-reasoning --out ../evals/holo-notes
 python -m tallyclerk.agents local --model NAME --base-url URL --out ../evals/local
 """
 
@@ -42,6 +43,9 @@ def main() -> None:
     parser.add_argument("--model", default="holo3-1-35b-a3b")
     parser.add_argument("--base-url", default="https://api.hcompany.ai/v1")
     parser.add_argument("--label", help="name shown in the report")
+    parser.add_argument(
+        "--keep-reasoning", action="store_true", help="keep what the model reasoned as its note (holo only)"
+    )
     options = parser.parse_args()
     log_json()
 
@@ -109,6 +113,7 @@ def _agent(options: argparse.Namespace) -> Agent:
         model=options.model,
         api_key=key.get_secret_value(),
         per_minute=10,
+        keep_reasoning=options.keep_reasoning,
     )
 
 
