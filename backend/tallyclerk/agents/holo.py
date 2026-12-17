@@ -10,7 +10,7 @@ import logging
 import time
 from typing import Any
 
-from openai import APIError, OpenAI
+from openai import APIError, InternalServerError, OpenAI
 from openai.types.chat import ChatCompletionToolParam
 from PIL import Image
 
@@ -107,6 +107,7 @@ class HoloAgent:
         ]
         self.call_id = ""
         self.counts = {"model_calls": 0, "tokens_in": 0, "tokens_out": 0}
+        self.draws = 0
 
     def usage(self) -> dict[str, int]:
         return self.counts
@@ -128,7 +129,7 @@ class HoloAgent:
         self._forget_old_pictures()
         for _ in range(EMPTY_ANSWERS):
             message = self._ask()
-            if message.tool_calls and (action := _read(message.tool_calls[0])):
+            if message and message.tool_calls and (action := _read(message.tool_calls[0])):
                 call = message.tool_calls[0]
                 self.call_id = call.id
                 # Only the first call is kept: the next one would be about a screen that has changed.
@@ -140,7 +141,8 @@ class HoloAgent:
                     }
                 )
                 return action, (message.content or "").strip()
-            log.warning("unusable", extra={"answer": message.model_dump(exclude_none=True)})
+            answer = message.model_dump(exclude_none=True) if message else "refused by the server"
+            log.warning("unusable", extra={"answer": answer})
         raise AgentFailed(f"No usable action after {EMPTY_ANSWERS} tries.")
 
     def hear(self, text: str) -> None:
@@ -149,6 +151,8 @@ class HoloAgent:
     def _ask(self) -> Any:
         time.sleep(max(0.0, self.last_call + self.pause - time.monotonic()))
         self.last_call = time.monotonic()
+        seed = self.draws
+        self.draws += 1
         try:
             answer = self.client.chat.completions.create(
                 model=self.model,
@@ -159,9 +163,13 @@ class HoloAgent:
                 max_tokens=1500,
                 # Another draw for each call: with a fixed one, asking again gets the same answer again.
                 # It is the number of the call, so both ways of working an order draw the same numbers.
-                seed=self.counts["model_calls"],
+                seed=seed,
                 extra_body={"chat_template_kwargs": {"enable_thinking": self.think}},
             )
+        except InternalServerError:
+            # mlx_vlm answers 500 when the model writes an action it cannot read. That is an
+            # unusable answer like the others, so it is asked again, with the next draw.
+            return None
         except APIError as error:
             raise AgentFailed(f"The model did not answer: {type(error).__name__}.") from error
         self.counts["model_calls"] += 1

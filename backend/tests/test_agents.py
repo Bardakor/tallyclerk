@@ -4,10 +4,12 @@ import json
 from types import SimpleNamespace
 from typing import Any
 
+import httpx
 import pytest
 
 pytest.importorskip("playwright", reason="needs the extra called agents")
 
+from openai import InternalServerError
 from openai.types.chat import ChatCompletionMessage, ChatCompletionMessageFunctionToolCall
 from openai.types.chat.chat_completion_message_function_tool_call import Function
 from PIL import Image
@@ -54,6 +56,28 @@ def test_asking_again_is_another_draw(monkeypatch: pytest.MonkeyPatch) -> None:
             message.tool_calls = [
                 ChatCompletionMessageFunctionToolCall(id="1", type="function", function=function)
             ]
+        return SimpleNamespace(usage=None, choices=[SimpleNamespace(message=message)])
+
+    monkeypatch.setattr(agent.client.chat.completions, "create", create)
+    action, _ = agent.next(None, Image.new("RGB", (8, 8)))  # type: ignore[arg-type]
+    assert action.name == "wait"
+    assert seeds == [0, 1]
+
+
+def test_an_answer_the_server_could_not_read_is_asked_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    """mlx_vlm answers 500 when the model writes an action it cannot read, instead of passing it on."""
+    agent = HoloAgent("test", base_url="http://nowhere", model="none", api_key="none")
+    agent.start("task")
+    seeds = []
+
+    def create(**asked: Any) -> SimpleNamespace:
+        seeds.append(asked["seed"])
+        if len(seeds) == 1:
+            refused = httpx.Response(500, request=httpx.Request("POST", "http://nowhere"))
+            raise InternalServerError("none could be parsed", response=refused, body=None)
+        function = Function(name="wait", arguments="{}")
+        call = ChatCompletionMessageFunctionToolCall(id="1", type="function", function=function)
+        message = ChatCompletionMessage(role="assistant", content="", tool_calls=[call])
         return SimpleNamespace(usage=None, choices=[SimpleNamespace(message=message)])
 
     monkeypatch.setattr(agent.client.chat.completions, "create", create)
