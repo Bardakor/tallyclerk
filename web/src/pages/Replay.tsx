@@ -44,7 +44,7 @@ function Recorded(props: {
     <Page title={order.title} intro={order.tests}>
       <p className="-mt-4 mb-8 flex flex-wrap gap-x-6 gap-y-1">
         <span>
-          {order.id}, {agent}, {ARMS[arm].toLowerCase()}
+          {order.id}, {agent}, {ARMS[arm].charAt(0).toLowerCase() + ARMS[arm].slice(1)}
         </span>
         <Link className="link font-semibold" to={runPath(id, order.id, other)}>
           {other === 'with' ? 'See it with Tallyclerk' : 'See it on its own'}
@@ -122,7 +122,7 @@ function Player({ run, folder }: { run: FullRun; folder: string }) {
                 {index + 1} of {last + 1}
               </span>
             </div>
-            {step.note && <p className="mt-4 max-w-[75ch]">{step.note}</p>}
+            {step.note && <p className="mt-4 max-w-[75ch] whitespace-pre-line">{step.note}</p>}
           </div>
           <ol
             ref={list}
