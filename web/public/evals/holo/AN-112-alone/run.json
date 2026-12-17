@@ -1,0 +1,113 @@
+{
+ "agent": "holo",
+ "order_id": "AN-112",
+ "gated": false,
+ "claim": "handed over",
+ "said": "HANDOVER: No available truck slots exist between the arrival date (13/01/2027) and last free day (19/01/2027) - all time slots during this period are fully booked, and the first available slots are on 21/01/2027, which would be after the last free day and may incur late fees requiring person approval.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "13/01/2027",
+    "found": "10/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "19/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 13/01/2027 and by 19/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 43.9,
+ "usage": {
+  "model_calls": 7,
+  "tokens_in": 51165,
+  "tokens_out": 2159
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 1.4,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2202 with bill of lading BMLV7304598 and container ZZQU4481201",
+   "x": 53,
+   "y": 179
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 6.1,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 307,
+   "y": 290,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 4.9,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 307,
+   "y": 330,
+   "text": "19/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 200,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 252,
+   "y": 109,
+   "text": "ZZQU4481201"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 427,
+   "y": 108
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 10.9,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER: No available truck slots exist between the arrival date (13/01/2027) and last free day (19/01/2027) - all time slots during this period are fully booked, and the first available slots are on 21/01/2027, which would be after the last free day and may incur late fees requiring person approval."
+  }
+ ]
+}

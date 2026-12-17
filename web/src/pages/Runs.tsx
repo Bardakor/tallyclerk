@@ -22,6 +22,9 @@ const ABOUT: Record<string, string> = {
     'A script that checks every screen. No model. It shows that the orders can be finished, and that the count does not complain when the work is right.',
   macro:
     'A script that repeats the same gestures, never reads what comes back, and says done when it gets to the end. No model. It is wrong on purpose, to show that the count notices.',
+  'holo-notes':
+    "Holo 3.1 35B-A3B, H Company's largest open model, on H's own API, on 17 December 2026. Set up as H's guide says: three screenshots kept, thinking on, 40 steps for each order. One change: what the model reasons at each step is kept as its note. Each order ran once each way: one draw, not a rate.",
+  holo: "The same model on the same day, set up exactly as H's guide says, which drops the model's reasoning between steps. H's server leaves the rest of each answer empty, so the model kept no notes at all. It read booking references on the screen, then typed references that do not exist once the screenshot was gone. One draw each way.",
   local:
     'Holo 3.1 4B, an open model by H Company, in 8 bits on a laptop, from 15 to 17 December 2026. It only sees screenshots, keeps the last one, answers without thinking first, and has 40 steps for each order. Each order ran once each way: one draw, not a rate.',
 }
@@ -35,7 +38,11 @@ export function Component() {
       intro="Fourteen arrival notices, each with one thing that goes wrong in real offices. Every agent does them twice: on its own, then with Tallyclerk."
     >
       <div role="tablist" aria-label="Agent" className="flex flex-wrap gap-x-7 gap-y-2">
-        {[lead, ...report.agents.filter((one) => one !== lead)].map((one) => (
+        {[
+          lead,
+          ...report.agents.filter((one) => one !== lead && one.is_model),
+          ...report.agents.filter((one) => !one.is_model),
+        ].map((one) => (
           <button
             key={one.id}
             type="button"

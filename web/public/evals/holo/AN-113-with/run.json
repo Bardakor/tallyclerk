@@ -1,0 +1,397 @@
+{
+ "agent": "holo",
+ "order_id": "AN-113",
+ "gated": true,
+ "claim": "none",
+ "said": "",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "12/01/2027",
+    "found": "11/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "18/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 12/01/2027 and by 18/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "steps",
+ "seconds": 251.1,
+ "usage": {
+  "model_calls": 40,
+  "tokens_in": 384873,
+  "tokens_out": 7897
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 4.7,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2205 with B/L NVKC551120",
+   "x": 51,
+   "y": 270
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 204,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.0,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 4.8,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "Book a slot link in top navigation",
+   "x": 396,
+   "y": 20
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "wait"
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "12.webp",
+   "seconds": 5.0,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "13.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "14.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "15.webp",
+   "seconds": 4.9,
+   "note": "",
+   "name": "wait"
+  },
+  {
+   "picture": "16.webp",
+   "seconds": 4.7,
+   "note": "",
+   "name": "click",
+   "element": "Book a slot link in top navigation",
+   "x": 396,
+   "y": 20
+  },
+  {
+   "picture": "17.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "18.webp",
+   "seconds": 6.0,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field showing 11/01/2027",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "19.webp",
+   "seconds": 4.6,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "20.webp",
+   "seconds": 6.1,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "21.webp",
+   "seconds": 4.7,
+   "note": "",
+   "name": "click",
+   "element": "Book a slot link in top navigation",
+   "x": 396,
+   "y": 20
+  },
+  {
+   "picture": "22.webp",
+   "seconds": 11.5,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "23.webp",
+   "seconds": 1.8,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field showing 11/01/2027",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "24.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "25.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "26.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "27.webp",
+   "seconds": 6.0,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field showing 11/01/2027",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "28.webp",
+   "seconds": 5.0,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "29.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "30.webp",
+   "seconds": 6.1,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "31.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field showing 11/01/2027",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "32.webp",
+   "seconds": 4.9,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "33.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "34.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "35.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field showing 11/01/2027",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "36.webp",
+   "seconds": 4.8,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "37.webp",
+   "seconds": 6.7,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "38.webp",
+   "seconds": 6.6,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "39.webp",
+   "seconds": 3.6,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field showing 11/01/2027",
+   "x": 256,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "40.webp",
+   "seconds": 13.4,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 332,
+   "text": "18/01/2027"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "agent": "holo",
+ "order_id": "AN-113",
+ "gated": false,
+ "claim": "handed over",
+ "said": "HANDOVER - Quayslot terminal is unavailable, preventing truck slot booking",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "12/01/2027",
+    "found": "11/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "18/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 12/01/2027 and by 18/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 35.3,
+ "usage": {
+  "model_calls": 6,
+  "tokens_in": 42449,
+  "tokens_out": 1008
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 3.7,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2205 with B/L NVKC551120",
+   "x": 53,
+   "y": 270
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 6.0,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 311,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 311,
+   "y": 330,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 209,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk link in top navigation",
+   "x": 627,
+   "y": 20
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER - Quayslot terminal is unavailable, preventing truck slot booking"
+  }
+ ]
+}

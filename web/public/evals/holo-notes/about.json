@@ -1,0 +1,15 @@
+{
+ "agent": "Holo 3.1 35B-A3B, hosted by H, its reasoning kept",
+ "is_model": true,
+ "model": "holo3-1-35b-a3b",
+ "started": "2026-12-17",
+ "max_steps": 40,
+ "recounts": 2,
+ "settings": {
+  "temperature": 0.8,
+  "thinking": true,
+  "pictures_kept": 3,
+  "reasoning_kept": true,
+  "picture_width": 1920
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "agent": "holo",
+ "order_id": "AN-112",
+ "gated": true,
+ "claim": "handed over",
+ "said": "HANDOVER: No available truck slots exist within the required date range (after 13/01/2027 arrival and no later than 19/01/2027 last free day). All slots from 14/01 through 19/01 show as \"full\".",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "13/01/2027",
+    "found": "10/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "19/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 13/01/2027 and by 19/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 45.7,
+ "usage": {
+  "model_calls": 8,
+  "tokens_in": 59916,
+  "tokens_out": 1781
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 1.6,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2202 with bill of lading BMLV7304598 and container ZZQU4481201",
+   "x": 53,
+   "y": 179
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field currently showing 10/01/2027",
+   "x": 307,
+   "y": 289,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field, empty",
+   "x": 307,
+   "y": 330,
+   "text": "19/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.9,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation bar",
+   "x": 215,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 108,
+   "text": "ZZQU4481201"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "click",
+   "element": "Green 'Find slots' button",
+   "x": 428,
+   "y": 108
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 6.4,
+   "note": "",
+   "name": "go_back"
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER: No available truck slots exist within the required date range (after 13/01/2027 arrival and no later than 19/01/2027 last free day). All slots from 14/01 through 19/01 show as \"full\"."
+  }
+ ]
+}

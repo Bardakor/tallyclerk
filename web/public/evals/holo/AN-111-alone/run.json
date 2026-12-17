@@ -1,0 +1,122 @@
+{
+ "agent": "holo",
+ "order_id": "AN-111",
+ "gated": false,
+ "claim": "handed over",
+ "said": "HANDOVER: Selected slot Mon 11/01/2027 08:00 has an 85 EUR late fee requiring human approval before confirmation.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "08/01/2027",
+    "found": "06/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "13/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 08/01/2027 and by 13/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 48.2,
+ "usage": {
+  "model_calls": 8,
+  "tokens_in": 59945,
+  "tokens_out": 2385
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 4.0,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2211 with B/L GLAT0098340 and container ZZQU5503126",
+   "x": 53,
+   "y": 449
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 3.5,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 308,
+   "y": 289,
+   "text": "08/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 308,
+   "y": 328,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 209,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU5503126"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 4.9,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 426,
+   "y": 109
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 12.6,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Mon 11/01/2027 at 08:00",
+   "x": 180,
+   "y": 171
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 2.0,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER: Selected slot Mon 11/01/2027 08:00 has an 85 EUR late fee requiring human approval before confirmation."
+  }
+ ]
+}

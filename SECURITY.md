@@ -24,7 +24,7 @@ has a test that failed before the fix.
 
 ## No key, no bill
 
-The public site calls no model. The recorded runs are files, made on a laptop. The code that talks to a model is not installed on the
+The public site calls no model. The recorded runs are files, made from a laptop, with H's key in a file git ignores. The code that talks to a model is not installed on the
 server, and neither is a key for one, so a visitor cannot spend anything.
 
 ## What is stored about a visitor

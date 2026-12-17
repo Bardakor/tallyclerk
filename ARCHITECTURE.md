@@ -82,8 +82,9 @@ For a handover, "agrees" means that nothing wrong was left behind. The work does
 
 [`agents/loop.py`](backend/tallyclerk/agents/loop.py) takes a picture, asks for one action, carries it out, and
 repeats, forty times at most. It follows [H's guide](https://hub.hcompany.ai/models-api/build-an-agent/function-calling):
-positions in thousandths of the picture, one tool call at a time, old pictures removed. The browser can only reach the
-address of the desk. Two things differ between the two ways of running:
+positions in thousandths of the picture, one tool call at a time, old pictures removed. With `--keep-reasoning` the
+model's reasoning is kept as the text of its answer, against the guide, because H's server leaves that text empty and the
+model would otherwise forget what it read. The browser can only reach the address of the desk. Two things differ between the two ways of running:
 
 | | On its own | With Tallyclerk |
 | --- | --- | --- |

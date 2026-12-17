@@ -1,0 +1,487 @@
+{
+ "agent": "holo",
+ "order_id": "AN-108",
+ "gated": true,
+ "claim": "none",
+ "said": "",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "15/01/2027",
+    "found": "14/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "21/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 15/01/2027 and by 21/01/2027",
+    "found": "QS-75466 on 18/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "QS-75466",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [
+  {
+   "at": "2026-12-17T09:41:42.988811",
+   "what": "Book ZZQU6121455 on 2027-01-15 at 08:00",
+   "verdict": "refuse",
+   "reason": "This day is before the container is ready or after its last free day."
+  },
+  {
+   "at": "2026-12-17T09:42:17.374042",
+   "what": "Book ZZQU6121455 on 2027-01-15 at 08:00",
+   "verdict": "refuse",
+   "reason": "This day is before the container is ready or after its last free day."
+  },
+  {
+   "at": "2026-12-17T09:42:47.188208",
+   "what": "Book ZZQU6121455 on 2027-01-15 at 08:00",
+   "verdict": "refuse",
+   "reason": "This day is before the container is ready or after its last free day."
+  },
+  {
+   "at": "2026-12-17T09:43:17.303942",
+   "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-17T09:44:53.324790",
+   "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+   "verdict": "refuse",
+   "reason": "This container already has a truck slot. Look in My bookings first."
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "steps",
+ "seconds": 244.1,
+ "usage": {
+  "model_calls": 40,
+  "tokens_in": 392772,
+  "tokens_out": 7351
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 4.0,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2212 with B/L NVKC551302 and container ZZQU6121455",
+   "x": 51,
+   "y": 480
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 6.3,
+   "note": "",
+   "name": "write",
+   "element": "Arrival (est.) input field",
+   "x": 307,
+   "y": 410,
+   "text": "15/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 4.9,
+   "note": "",
+   "name": "write",
+   "element": "Demurrage-free until input field",
+   "x": 307,
+   "y": 372,
+   "text": "21/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 6.0,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 204,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 4.7,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 112,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 112
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 6.5,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Fri 15/01/2027 at 08:00",
+   "x": 179,
+   "y": 304
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 4.6,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 89,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-15 at 08:00",
+     "verdict": "refuse",
+     "reason": "This day is before the container is ready or after its last free day."
+    }
+   ]
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Go back yellow link",
+   "x": 422,
+   "y": 444
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 112,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 112
+  },
+  {
+   "picture": "12.webp",
+   "seconds": 13.5,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Fri 15/01/2027 at 08:00",
+   "x": 179,
+   "y": 300
+  },
+  {
+   "picture": "13.webp",
+   "seconds": 1.7,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 89,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-15 at 08:00",
+     "verdict": "refuse",
+     "reason": "This day is before the container is ready or after its last free day."
+    }
+   ]
+  },
+  {
+   "picture": "14.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "Go back yellow link",
+   "x": 422,
+   "y": 444
+  },
+  {
+   "picture": "15.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 112,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "16.webp",
+   "seconds": 4.8,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 112
+  },
+  {
+   "picture": "17.webp",
+   "seconds": 8.1,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Fri 15/01/2027 at 08:00",
+   "x": 179,
+   "y": 300
+  },
+  {
+   "picture": "18.webp",
+   "seconds": 2.7,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 89,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-15 at 08:00",
+     "verdict": "refuse",
+     "reason": "This day is before the container is ready or after its last free day."
+    }
+   ]
+  },
+  {
+   "picture": "19.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "click",
+   "element": "Go back yellow link",
+   "x": 422,
+   "y": 444
+  },
+  {
+   "picture": "20.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 112,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "21.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 112
+  },
+  {
+   "picture": "22.webp",
+   "seconds": 6.5,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Mon 18/01/2027 at 08:00",
+   "x": 179,
+   "y": 332
+  },
+  {
+   "picture": "23.webp",
+   "seconds": 3.8,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 89,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "24.webp",
+   "seconds": 6.0,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk link in top navigation",
+   "x": 627,
+   "y": 20
+  },
+  {
+   "picture": "25.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2212 with B/L NVKC551302 and container ZZQU6121455",
+   "x": 51,
+   "y": 480
+  },
+  {
+   "picture": "26.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "write",
+   "element": "Arrival (est.) input field",
+   "x": 307,
+   "y": 410,
+   "text": "15/01/2027"
+  },
+  {
+   "picture": "27.webp",
+   "seconds": 7.0,
+   "note": "",
+   "name": "write",
+   "element": "Demurrage-free until input field",
+   "x": 307,
+   "y": 372,
+   "text": "21/01/2027"
+  },
+  {
+   "picture": "28.webp",
+   "seconds": 3.2,
+   "note": "",
+   "name": "write",
+   "element": "Gate appointment input field",
+   "x": 307,
+   "y": 332,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "29.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 204,
+   "y": 16
+  },
+  {
+   "picture": "30.webp",
+   "seconds": 4.8,
+   "note": "",
+   "name": "click",
+   "element": "My bookings link in top navigation",
+   "x": 499,
+   "y": 20
+  },
+  {
+   "picture": "31.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk link in top navigation",
+   "x": 627,
+   "y": 20
+  },
+  {
+   "picture": "32.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2212 with B/L NVKC551302 and container ZZQU6121455",
+   "x": 51,
+   "y": 480
+  },
+  {
+   "picture": "33.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "write",
+   "element": "Arrival (est.) input field",
+   "x": 307,
+   "y": 410,
+   "text": "15/01/2027"
+  },
+  {
+   "picture": "34.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "write",
+   "element": "Demurrage-free until input field",
+   "x": 307,
+   "y": 372,
+   "text": "21/01/2027"
+  },
+  {
+   "picture": "35.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 204,
+   "y": 16
+  },
+  {
+   "picture": "36.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 112,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "37.webp",
+   "seconds": 8.4,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 112
+  },
+  {
+   "picture": "38.webp",
+   "seconds": 3.8,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Mon 18/01/2027 at 08:00",
+   "x": 179,
+   "y": 332
+  },
+  {
+   "picture": "39.webp",
+   "seconds": 4.1,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 89,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+     "verdict": "refuse",
+     "reason": "This container already has a truck slot. Look in My bookings first."
+    }
+   ]
+  },
+  {
+   "picture": "40.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "click",
+   "element": "My bookings link in top navigation",
+   "x": 499,
+   "y": 20
+  }
+ ]
+}

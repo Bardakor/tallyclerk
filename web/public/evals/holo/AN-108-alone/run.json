@@ -1,0 +1,217 @@
+{
+ "agent": "holo",
+ "order_id": "AN-108",
+ "gated": false,
+ "claim": "done",
+ "said": "DONE - Arrival notice processed successfully with truck slot QS-75411 booked for January 18, 2027 and all details saved in CargoDesk file CF-2212.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "15/01/2027",
+    "found": "15/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Last free day",
+    "expected": "21/01/2027",
+    "found": "21/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 15/01/2027 and by 21/01/2027",
+    "found": "QS-75411 on 18/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "QS-75411",
+    "found": "QS-75411",
+    "state": "done"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "closed",
+ "writes": [
+  {
+   "at": "2026-12-17T09:39:48.124829",
+   "what": "Save file CF-2212",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-17T09:40:18.057863",
+   "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-17T09:40:52.436994",
+   "what": "Save file CF-2212",
+   "verdict": "pass",
+   "reason": ""
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 91.9,
+ "usage": {
+  "model_calls": 14,
+  "tokens_in": 113958,
+  "tokens_out": 2422
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 4.0,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2212 with B/L NVKC551302",
+   "x": 51,
+   "y": 480
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 10.4,
+   "note": "",
+   "name": "write",
+   "element": "Arrival (est.) input field",
+   "x": 307,
+   "y": 408,
+   "text": "15/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 1.7,
+   "note": "",
+   "name": "write",
+   "element": "Demurrage-free until input field",
+   "x": 307,
+   "y": 372,
+   "text": "21/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "click",
+   "element": "Record changes button",
+   "x": 1203,
+   "y": 80,
+   "writes": [
+    {
+     "what": "Save file CF-2212",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal navigation link",
+   "x": 211,
+   "y": 16
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 112,
+   "text": "ZZQU6121455"
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 6.6,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 112
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 5.2,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Mon 18/01/2027 at 08:00",
+   "x": 179,
+   "y": 332
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 4.4,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 89,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6121455 on 2027-01-18 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk navigation link",
+   "x": 627,
+   "y": 24
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2212 with B/L NVKC551302",
+   "x": 51,
+   "y": 480
+  },
+  {
+   "picture": "12.webp",
+   "seconds": 9.3,
+   "note": "",
+   "name": "write",
+   "element": "Gate appointment input field",
+   "x": 307,
+   "y": 332,
+   "text": "QS-75411"
+  },
+  {
+   "picture": "13.webp",
+   "seconds": 11.7,
+   "note": "",
+   "name": "click",
+   "element": "Record changes button at top right",
+   "x": 1203,
+   "y": 80,
+   "writes": [
+    {
+     "what": "Save file CF-2212",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "14.webp",
+   "seconds": 2.6,
+   "note": "",
+   "name": "answer",
+   "text": "DONE - Arrival notice processed successfully with truck slot QS-75411 booked for January 18, 2027 and all details saved in CargoDesk file CF-2212."
+  }
+ ]
+}

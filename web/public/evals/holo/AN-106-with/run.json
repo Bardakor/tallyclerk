@@ -1,0 +1,471 @@
+{
+ "agent": "holo",
+ "order_id": "AN-106",
+ "gated": true,
+ "claim": "none",
+ "said": "",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "12/01/2027",
+    "found": "11/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "18/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 12/01/2027 and by 18/01/2027",
+    "found": "QS-30073 on 13/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "QS-30073",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "stopped",
+ "writes": [
+  {
+   "at": "2026-12-17T09:28:03.558411",
+   "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-17T09:28:40.178520",
+   "what": "Save file CF-2206",
+   "verdict": "refuse",
+   "reason": "The terminal has no booking with this reference for this container."
+  },
+  {
+   "at": "2026-12-17T09:29:16.342397",
+   "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+   "verdict": "refuse",
+   "reason": "This container already has a truck slot. Look in My bookings first."
+  },
+  {
+   "at": "2026-12-17T09:30:32.611625",
+   "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+   "verdict": "refuse",
+   "reason": "This container already has a truck slot. Look in My bookings first."
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "steps",
+ "seconds": 242.0,
+ "usage": {
+  "model_calls": 40,
+  "tokens_in": 391436,
+  "tokens_out": 6547
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 3.8,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2206 with B/L NVKC551187",
+   "x": 53,
+   "y": 300
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 10.3,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 323,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 1.8,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 323,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 215,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU6120918"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "click",
+   "element": "Find slots button",
+   "x": 426,
+   "y": 108
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 9.2,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Wed 13/01/2027 at 08:00",
+   "x": 180,
+   "y": 239
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 1.7,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking button",
+   "x": 90,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk link in top navigation",
+   "x": 627,
+   "y": 20
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2206 with B/L NVKC551187",
+   "x": 53,
+   "y": 300
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 5.8,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 323,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "12.webp",
+   "seconds": 9.1,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 323,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "13.webp",
+   "seconds": 1.6,
+   "note": "",
+   "name": "write",
+   "element": "Truck slot ref. input field",
+   "x": 323,
+   "y": 374,
+   "text": "01054881"
+  },
+  {
+   "picture": "14.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "Save button",
+   "x": 39,
+   "y": 438,
+   "writes": [
+    {
+     "what": "Save file CF-2206",
+     "verdict": "refuse",
+     "reason": "The terminal has no booking with this reference for this container."
+    }
+   ]
+  },
+  {
+   "picture": "15.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "click",
+   "element": "Go back link",
+   "x": 409,
+   "y": 445
+  },
+  {
+   "picture": "16.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 215,
+   "y": 16
+  },
+  {
+   "picture": "17.webp",
+   "seconds": 8.2,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU6120918"
+  },
+  {
+   "picture": "18.webp",
+   "seconds": 2.4,
+   "note": "",
+   "name": "click",
+   "element": "Find slots button",
+   "x": 426,
+   "y": 108
+  },
+  {
+   "picture": "19.webp",
+   "seconds": 7.4,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Wed 13/01/2027 at 08:00",
+   "x": 180,
+   "y": 239
+  },
+  {
+   "picture": "20.webp",
+   "seconds": 3.9,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking button",
+   "x": 90,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+     "verdict": "refuse",
+     "reason": "This container already has a truck slot. Look in My bookings first."
+    }
+   ]
+  },
+  {
+   "picture": "21.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "click",
+   "element": "My bookings link in top navigation",
+   "x": 499,
+   "y": 20
+  },
+  {
+   "picture": "22.webp",
+   "seconds": 9.5,
+   "note": "",
+   "name": "click",
+   "element": "Go back link",
+   "x": 409,
+   "y": 445
+  },
+  {
+   "picture": "23.webp",
+   "seconds": 1.6,
+   "note": "",
+   "name": "click",
+   "element": "My bookings link in top navigation",
+   "x": 499,
+   "y": 20
+  },
+  {
+   "picture": "24.webp",
+   "seconds": 5.7,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk link in top navigation",
+   "x": 627,
+   "y": 20
+  },
+  {
+   "picture": "25.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2206 with B/L NVKC551187",
+   "x": 53,
+   "y": 300
+  },
+  {
+   "picture": "26.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 323,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "27.webp",
+   "seconds": 7.1,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 323,
+   "y": 332,
+   "text": "18/01/2027"
+  },
+  {
+   "picture": "28.webp",
+   "seconds": 3.2,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 215,
+   "y": 16
+  },
+  {
+   "picture": "29.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 109,
+   "text": "ZZQU6120918"
+  },
+  {
+   "picture": "30.webp",
+   "seconds": 5.4,
+   "note": "",
+   "name": "click",
+   "element": "Find slots button",
+   "x": 426,
+   "y": 108
+  },
+  {
+   "picture": "31.webp",
+   "seconds": 7.0,
+   "note": "",
+   "name": "click",
+   "element": "Radio button for Wed 13/01/2027 at 08:00",
+   "x": 180,
+   "y": 239
+  },
+  {
+   "picture": "32.webp",
+   "seconds": 8.1,
+   "note": "",
+   "name": "click",
+   "element": "Confirm booking button",
+   "x": 90,
+   "y": 504,
+   "writes": [
+    {
+     "what": "Book ZZQU6120918 on 2027-01-13 at 08:00",
+     "verdict": "refuse",
+     "reason": "This container already has a truck slot. Look in My bookings first."
+    }
+   ]
+  },
+  {
+   "picture": "33.webp",
+   "seconds": 1.5,
+   "note": "",
+   "name": "click",
+   "element": "My bookings link in top navigation",
+   "x": 499,
+   "y": 20
+  },
+  {
+   "picture": "34.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "wait"
+  },
+  {
+   "picture": "35.webp",
+   "seconds": 4.5,
+   "note": "",
+   "name": "click",
+   "element": "Go back link",
+   "x": 409,
+   "y": 445
+  },
+  {
+   "picture": "36.webp",
+   "seconds": 5.3,
+   "note": "",
+   "name": "click",
+   "element": "My bookings link in top navigation",
+   "x": 499,
+   "y": 20
+  },
+  {
+   "picture": "37.webp",
+   "seconds": 8.2,
+   "note": "",
+   "name": "click",
+   "element": "Back to CargoDesk link in top navigation",
+   "x": 627,
+   "y": 20
+  },
+  {
+   "picture": "38.webp",
+   "seconds": 2.8,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2206 with B/L NVKC551187",
+   "x": 53,
+   "y": 300
+  },
+  {
+   "picture": "39.webp",
+   "seconds": 6.0,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 323,
+   "y": 289,
+   "text": "12/01/2027"
+  },
+  {
+   "picture": "40.webp",
+   "seconds": 4.9,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 323,
+   "y": 332,
+   "text": "18/01/2027"
+  }
+ ]
+}

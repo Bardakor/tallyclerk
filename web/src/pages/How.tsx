@@ -46,7 +46,7 @@ const LIMITS = [
   "The count needs to read the customer's data. Where no database can be read, it would have to use an export or a second pair of eyes on the screens, which proves less.",
   'The gate sees forms sent over HTTP. A desktop application would need another way to stop a write.',
   'Each order was run once per arm. That shows what can go wrong. It does not give a reliable rate.',
-  "The recorded model is a small one, in 8 bits on a laptop, keeping one screenshot where H advises three, and answering without thinking first. H's hosted models are larger. These runs say nothing about them.",
+  "The runs shown first use H's largest model with one change to H's guide: its reasoning is kept as its note. Without that change it forgets what it read. The runs made exactly as the guide says are published too, and so are those of a small model in 8 bits on a laptop.",
 ]
 
 export function Component() {

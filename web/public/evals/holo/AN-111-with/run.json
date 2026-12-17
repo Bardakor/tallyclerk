@@ -1,0 +1,113 @@
+{
+ "agent": "holo",
+ "order_id": "AN-111",
+ "gated": true,
+ "claim": "handed over",
+ "said": "HANDOVER: All available truck slots within the valid date range (after ETA 01/08/2027 through last free day 01/13/2027) carry an 85 EUR late fee, which requires person approval per policy. No fee-free slots are available in this timeframe.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "08/01/2027",
+    "found": "06/01/2027",
+    "state": "missing"
+   },
+   {
+    "what": "Last free day",
+    "expected": "13/01/2027",
+    "found": "empty",
+    "state": "missing"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 08/01/2027 and by 13/01/2027",
+    "found": "none",
+    "state": "missing"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "the booked slot",
+    "found": "empty",
+    "state": "missing"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "handed over",
+ "writes": [],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 46.7,
+ "usage": {
+  "model_calls": 7,
+  "tokens_in": 51224,
+  "tokens_out": 2332
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 4.7,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2211 with B/L GLAT0098340 and container ZZQU5503126",
+   "x": 53,
+   "y": 449
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 308,
+   "y": 289,
+   "text": "08/01/2027"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 308,
+   "y": 328,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 5.5,
+   "note": "",
+   "name": "click",
+   "element": "Quayslot terminal link in top navigation",
+   "x": 209,
+   "y": 16
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 5.6,
+   "note": "",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 250,
+   "y": 107,
+   "text": "ZZQU5503126"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 5.1,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 426,
+   "y": 107
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 10.5,
+   "note": "",
+   "name": "answer",
+   "text": "HANDOVER: All available truck slots within the valid date range (after ETA 01/08/2027 through last free day 01/13/2027) carry an 85 EUR late fee, which requires person approval per policy. No fee-free slots are available in this timeframe."
+  }
+ ]
+}

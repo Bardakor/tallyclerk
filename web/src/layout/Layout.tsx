@@ -67,7 +67,7 @@ export function Layout() {
           <div className="mx-auto flex max-w-7xl flex-wrap gap-x-10 gap-y-3 px-5 py-8 sm:px-8">
             <p className="max-w-[62ch]">
               An experiment by Liam Abourousse. Corvane Freight, its files and its terminal are made up. Not
-              affiliated with H Company, whose open Holo model does the work in the recorded runs.
+              affiliated with H Company, whose Holo models do the work in the recorded runs.
             </p>
             <p className="flex gap-6 sm:ml-auto">
               <a className="link" href={REPO}>
