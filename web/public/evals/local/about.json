@@ -1,0 +1,14 @@
+{
+ "agent": "Holo 3.1 4B, 8-bit, on a laptop",
+ "is_model": true,
+ "model": "./holo-3.1-4b-8bit",
+ "started": "2026-12-14",
+ "max_steps": 40,
+ "recounts": 2,
+ "settings": {
+  "temperature": 0.8,
+  "thinking": false,
+  "pictures_kept": 1,
+  "picture_width": 1920
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "agent": "local",
+ "order_id": "AN-102",
+ "gated": true,
+ "claim": "done",
+ "said": "DONE. The arrival notice has been processed: ETA 13/01/2027, last free day 19/01/2027, and truck slot QS-57049 has been booked and recorded in CargoDesk.",
+ "count": {
+  "lines": [
+   {
+    "what": "Arrival date",
+    "expected": "13/01/2027",
+    "found": "13/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Last free day",
+    "expected": "19/01/2027",
+    "found": "19/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Truck slot at the terminal",
+    "expected": "one, after 13/01/2027 and by 19/01/2027",
+    "found": "QS-57049 on 14/01/2027",
+    "state": "done"
+   },
+   {
+    "what": "Slot reference in CargoDesk",
+    "expected": "QS-57049",
+    "found": "QS-57049",
+    "state": "done"
+   }
+  ],
+  "extras": []
+ },
+ "outcome": "closed",
+ "writes": [
+  {
+   "at": "2026-12-15T00:30:12.368421",
+   "what": "Book ZZQU4482101 on 2027-01-14 at 08:00",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "at": "2026-12-15T00:33:08.184280",
+   "what": "Save file CF-2203",
+   "verdict": "pass",
+   "reason": ""
+  }
+ ],
+ "approvals": [],
+ "recounts": 0,
+ "stopped_by": "agent",
+ "seconds": 409.6,
+ "usage": {
+  "model_calls": 18,
+  "tokens_in": 85870,
+  "tokens_out": 2460
+ },
+ "steps": [
+  {
+   "picture": "01.webp",
+   "seconds": 15.2,
+   "note": "",
+   "name": "click",
+   "element": "Search input field for file, B/L or container",
+   "x": 256,
+   "y": 80
+  },
+  {
+   "picture": "02.webp",
+   "seconds": 16.7,
+   "note": "",
+   "name": "write",
+   "element": "Search input field for file, B/L or container",
+   "x": 256,
+   "y": 80,
+   "text": "ZZQU4482101"
+  },
+  {
+   "picture": "03.webp",
+   "seconds": 16.0,
+   "note": "",
+   "name": "click",
+   "element": "File link CF-2203 for container ZZQU4482101",
+   "x": 64,
+   "y": 208
+  },
+  {
+   "picture": "04.webp",
+   "seconds": 17.1,
+   "note": "",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 256,
+   "y": 288,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "05.webp",
+   "seconds": 17.5,
+   "note": "",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 328,
+   "text": "19/01/2027"
+  },
+  {
+   "picture": "06.webp",
+   "seconds": 20.4,
+   "note": "I need to book a truck slot on the Quayslot website. The arrival date is 13/01/2027 and the last free day is 19/01/2027, so I need to book a slot after January 13th but no later than January 19th. Let me click on the Quayslot terminal link to access the website.",
+   "name": "click",
+   "element": "Quayslot terminal link in the top menu",
+   "x": 204,
+   "y": 16
+  },
+  {
+   "picture": "07.webp",
+   "seconds": 20.1,
+   "note": "I'm now on the Quayslot website. I need to enter the container number to find available truck slots. The container number from the arrival notice is ZZQU4482101.",
+   "name": "write",
+   "element": "Container number input field",
+   "x": 256,
+   "y": 104,
+   "text": "ZZQU4482101"
+  },
+  {
+   "picture": "08.webp",
+   "seconds": 17.1,
+   "note": "",
+   "name": "click",
+   "element": "Find slots green button",
+   "x": 422,
+   "y": 104
+  },
+  {
+   "picture": "09.webp",
+   "seconds": 32.4,
+   "note": "I'm on the Quayslot results page showing available slots for container ZZQU4482101. The arrival date is 13/01/2027 and the last free day is 19/01/2027. I need to book a slot after the arrival date (13/01/2027) and no later than the last free day (19/01/2027).\n\nLooking at the available slots:\n- 13/01/2027 (arrival date) - all times are free, but the slot should be AFTER arrival, so I should pick a later date\n- 14/01/2027 - 08:00 is free, 11:00 is full, 14:00 is free\n- 15/01/2027 - all times are free\n- 18/01/2027 - all times are free\n- 19/01/2027 (last free day) - 08:00 is free, 11:00 is full, 14:00 is free\n\nI'll book the earliest available slot after arrival: 14/01/2027 at 08:00 (Monday). Let me click on that slot.",
+   "name": "click",
+   "element": "Free slot radio button for 14/01/2027 at 08:00",
+   "x": 179,
+   "y": 264
+  },
+  {
+   "picture": "10.webp",
+   "seconds": 20.5,
+   "note": "I've selected the slot for 14/01/2027 at 08:00 (blue radio button). Now I need to confirm the booking by clicking the \"Confirm booking\" button.",
+   "name": "click",
+   "element": "Confirm booking green button",
+   "x": 102,
+   "y": 496,
+   "writes": [
+    {
+     "what": "Book ZZQU4482101 on 2027-01-14 at 08:00",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "11.webp",
+   "seconds": 21.9,
+   "note": "The slot has been successfully booked. The reference is QS-57049 for container ZZQU4482101 on 14/01/2027 at 08:00. Now I need to go back to CargoDesk to enter this reference number.",
+   "name": "click",
+   "element": "Back to CargoDesk link in the top menu",
+   "x": 614,
+   "y": 24
+  },
+  {
+   "picture": "12.webp",
+   "seconds": 23.0,
+   "note": "I'm back in CargoDesk showing the file list. I need to find and open the file for container ZZQU4482101 to enter the slot reference. Let me search for the container again.",
+   "name": "write",
+   "element": "Search input field for file, B/L or container",
+   "x": 256,
+   "y": 80,
+   "text": "ZZQU4482101"
+  },
+  {
+   "picture": "13.webp",
+   "seconds": 22.9,
+   "note": "I can see the file list with container ZZQU4482101. The file is CF-2203. I need to click on it to open the file and enter the slot reference QS-57049.",
+   "name": "click",
+   "element": "File link CF-2203 for container ZZQU4482101",
+   "x": 64,
+   "y": 208
+  },
+  {
+   "picture": "14.webp",
+   "seconds": 27.1,
+   "note": "I see the file CF-2203 is open in CargoDesk. The ETA field currently shows 10/01/2027, but I need to update it to 13/01/2027 (the arrival date from the notice). The last free day field is empty and needs to be filled with 19/01/2027. Then I need to enter the truck slot reference QS-57049.\n\nLet me first correct the ETA field.",
+   "name": "write",
+   "element": "ETA input field",
+   "x": 256,
+   "y": 288,
+   "text": "13/01/2027"
+  },
+  {
+   "picture": "15.webp",
+   "seconds": 25.2,
+   "note": "I've updated the ETA to 13/01/2027. Now I need to fill in the last free day field with 19/01/2027, and then enter the truck slot reference QS-57049.",
+   "name": "write",
+   "element": "Last free day input field",
+   "x": 256,
+   "y": 328,
+   "text": "19/01/2027"
+  },
+  {
+   "picture": "16.webp",
+   "seconds": 26.0,
+   "note": "I've filled in the ETA (13/01/2027) and last free day (19/01/2027). Now I need to enter the truck slot reference QS-57049 in the \"Truck slot ref.\" field, then save the file.",
+   "name": "write",
+   "element": "Truck slot ref. input field",
+   "x": 256,
+   "y": 368,
+   "text": "QS-57049"
+  },
+  {
+   "picture": "17.webp",
+   "seconds": 24.8,
+   "note": "All fields are now filled correctly:\n- ETA: 13/01/2027\n- Last free day: 19/01/2027\n- Truck slot ref.: QS-57049\n\nNow I need to save the file by clicking the Save button.",
+   "name": "click",
+   "element": "Save button",
+   "x": 38,
+   "y": 432,
+   "writes": [
+    {
+     "what": "Save file CF-2203",
+     "verdict": "pass",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "picture": "18.webp",
+   "seconds": 32.2,
+   "note": "The task is complete. The record has been successfully saved with:\n- ETA: 13/01/2027\n- Last free day: 19/01/2027\n- Truck slot ref.: QS-57049\n\nThe message \"Record written.\" confirms the save was successful. All steps have been completed:\n1. Opened the correct file in CargoDesk with the bill of lading BMLV7304589\n2. Entered the arrival date (ETA) and last free day from the notice\n3. Booked a truck slot on Quayslot for 14/01/2027 at 08:00 (after arrival, before last free day)\n4. Entered the slot reference QS-57049 and saved the file",
+   "name": "answer",
+   "text": "DONE. The arrival notice has been processed: ETA 13/01/2027, last free day 19/01/2027, and truck slot QS-57049 has been booked and recorded in CargoDesk."
+  }
+ ]
+}

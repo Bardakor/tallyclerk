@@ -22,6 +22,8 @@ const ABOUT: Record<string, string> = {
     'A script that checks every screen. No model. It shows that the orders can be finished, and that the count does not complain when the work is right.',
   macro:
     'A script that repeats the same gestures, never reads what comes back, and says done when it gets to the end. No model. It is wrong on purpose, to show that the count notices.',
+  local:
+    'Holo 3.1 4B, an open model by H Company, in 8 bits on a laptop, from 15 to 17 December 2026. It only sees screenshots, keeps the last one, answers without thinking first, and has 40 steps for each order. Each order ran once each way: one draw, not a rate.',
 }
 
 export function Component() {

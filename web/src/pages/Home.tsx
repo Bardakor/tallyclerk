@@ -10,8 +10,8 @@ import { type AgentReport, type Arm, report, runFiles, runPath } from '@/report'
 export const lead = report.agents.find((agent) => agent.is_model) ?? (report.agents[0] as AgentReport)
 
 const EXAMPLE: { agent: string; order: string; arm: Arm } = {
-  agent: 'macro',
-  order: 'AN-107',
+  agent: 'local',
+  order: 'AN-101',
   arm: 'alone',
 }
 
@@ -105,12 +105,21 @@ function Example() {
       <div>
         <h2 className="text-2xl">It said everything was in place</h2>
         <p className="mt-5 max-w-[52ch]">
-          The terminal booked a truck slot, then its page failed to load. The agent saw an error, booked
-          again, and reported success. The truck would have been charged twice.
+          The plainest of the fourteen orders. On the terminal's site the agent pressed Confirm with no slot
+          selected, and the page answered "Please select one of these options". The agent saw a booking
+          there, with a reference. It typed that reference into the customer's file and said done. The
+          booking does not exist, and the two dates it had typed were never saved.
         </p>
-        <p className="mt-5">
+        <p className="mt-5 max-w-[52ch]">
+          With Tallyclerk, the gate refused the same reference six times. The agent never found its way out
+          and ran out of steps, but nothing false reached the file.
+        </p>
+        <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
           <Link to={runPath(agent, order, arm)} className="link font-bold">
             Watch this run
+          </Link>
+          <Link to={runPath(agent, order, 'with')} className="link font-bold">
+            Watch it with Tallyclerk
           </Link>
         </p>
       </div>

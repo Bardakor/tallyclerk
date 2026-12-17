@@ -1,7 +1,17 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/runs', '/runs?agent=macro', '/runs/macro/AN-107/alone', '/try', '/how', '/nowhere']
+const PAGES = [
+  '/',
+  '/runs',
+  '/runs?agent=macro',
+  '/runs/macro/AN-107/alone',
+  '/runs/local/AN-101/alone',
+  '/runs/local/AN-111/with',
+  '/try',
+  '/how',
+  '/nowhere',
+]
 
 for (const path of PAGES) {
   for (const colorScheme of ['light', 'dark'] as const) {
