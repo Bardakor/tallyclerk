@@ -14,7 +14,6 @@ export function Layout() {
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
-  const home = pathname === '/'
   const seat = /^\/try\/./.test(pathname)
 
   // A new page starts at its content, for people who use a screen reader or a keyboard.
@@ -32,11 +31,15 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <header className={home ? 'on-yellow' : 'border-line border-b'}>
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-1 px-5 py-4 sm:px-8">
-          <Link to="/" className="mr-auto flex items-center gap-2.5 text-lg font-bold font-stretch-[112%]">
-            <span className={home ? '' : 'on-yellow rounded-control p-1'}>
-              <Mark className={home ? 'size-8' : 'size-6'} />
+      {/* One bar on every page: opaque, so nothing reads through it, and sticky only where it fits on one line. */}
+      <header className="border-line bg-ground z-20 border-b sm:sticky sm:top-0">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center gap-x-8 px-5 sm:px-8">
+          <Link
+            to="/"
+            className="mr-auto flex items-center gap-2.5 py-2 text-lg font-bold font-stretch-[112%]"
+          >
+            <span className="on-yellow rounded-control p-1">
+              <Mark className="size-6" />
             </span>
             Tallyclerk
           </Link>

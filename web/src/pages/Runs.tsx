@@ -17,6 +17,13 @@ import { lead } from './Home'
 
 const BOTH: Arm[] = ['alone', 'with']
 
+/** Tab names short enough to scan. The full description sits under the tabs. */
+const SHORT: Record<string, string> = {
+  'holo-notes': 'Holo 3.1 large, notes kept',
+  holo: "Holo 3.1 large, as H's guide says",
+  local: 'Holo 3.1 small, on a laptop',
+}
+
 const ABOUT: Record<string, string> = {
   careful:
     'A script that checks every screen. No model. It shows that the orders can be finished, and that the count does not complain when the work is right.',
@@ -53,7 +60,7 @@ export function Component() {
             onClick={() => setSearch({ agent: one.id }, { replace: true, preventScrollReset: true })}
             className="text-soft aria-selected:text-ink aria-selected:border-yellow cursor-pointer border-b-4 border-transparent py-2 text-left font-bold"
           >
-            {one.is_model ? one.agent : `Script: ${one.agent}`}
+            {one.is_model ? (SHORT[one.id] ?? one.agent) : `Script: ${one.agent}`}
           </button>
         ))}
       </div>
@@ -71,18 +78,19 @@ export function Component() {
             </section>
           ))}
         </div>
+        <h2 className="mt-16 text-xl">Order by order</h2>
+        <dl className="mt-5 grid max-w-4xl gap-x-12 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+          {Object.entries(MEANING).map(([kind, meaning]) => (
+            <div key={kind} className="contents">
+              <dt>
+                <Outcome kind={kind as keyof typeof MEANING} />
+              </dt>
+              <dd className="text-soft -mt-2 sm:mt-0">{meaning}</dd>
+            </div>
+          ))}
+        </dl>
         <Orders agent={agent} />
       </div>
-      <dl className="mt-12 grid max-w-4xl gap-x-12 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
-        {Object.entries(MEANING).map(([kind, meaning]) => (
-          <div key={kind} className="contents">
-            <dt>
-              <Outcome kind={kind as keyof typeof MEANING} />
-            </dt>
-            <dd className="text-soft -mt-2 sm:mt-0">{meaning}</dd>
-          </div>
-        ))}
-      </dl>
     </Page>
   )
 }
@@ -100,7 +108,7 @@ function Rest({ agent, arm }: { agent: AgentReport; arm: Arm }) {
 
 function Orders({ agent }: { agent: AgentReport }) {
   return (
-    <table className="mt-12 block w-full text-left md:table">
+    <table className="mt-8 block w-full text-left md:table">
       <thead className="text-soft hidden text-sm md:table-header-group">
         <tr className="border-ink border-b-2">
           <th className="w-[40%] py-2 pr-6 font-medium">Order</th>
