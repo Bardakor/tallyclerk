@@ -52,6 +52,10 @@
   html {
     background: var(--ground);
     scroll-padding-top: 1rem;
+    @media (width >= 40rem) {
+      /* Leaves room for the sticky bar, so a focused or linked element is never under it. */
+      scroll-padding-top: 4.5rem;
+    }
   }
   body {
     color: var(--ink);

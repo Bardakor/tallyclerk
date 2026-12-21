@@ -2,7 +2,7 @@ import type { Step } from '@/report'
 
 /** One step in plain words. Models name the thing they aim at, scripts only have a position. */
 export function describe(step: Step): string {
-  const target = step.element ? step.element.charAt(0).toLowerCase() + step.element.slice(1) : 'at the mark'
+  const target = step.element ? lowerFirst(step.element) : 'at the mark'
   switch (step.name) {
     case 'click':
       return step.element ? `Clicks ${target}` : 'Clicks at the mark'
@@ -17,4 +17,9 @@ export function describe(step: Step): string {
     case 'answer':
       return `Says: ${step.text}`
   }
+}
+
+/** "Save button" becomes "save button", but a code such as "CF-2210" or "ETA" keeps its capitals. */
+function lowerFirst(text: string): string {
+  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text
 }

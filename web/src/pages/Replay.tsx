@@ -62,6 +62,8 @@ function Recorded(props: {
 function Player({ run, folder }: { run: FullRun; folder: string }) {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
+  // Opened once, the model's notes stay open from step to step.
+  const [thinking, setThinking] = useState(false)
   const last = run.steps.length - 1
   const step = run.steps[index]
   const list = useRef<HTMLOListElement>(null)
@@ -88,6 +90,21 @@ function Player({ run, folder }: { run: FullRun; folder: string }) {
 
   return (
     <>
+      <dl className="mb-10 grid max-w-5xl gap-x-12 gap-y-5 sm:grid-cols-2">
+        <div>
+          <dt className="text-soft font-semibold">At the end, the agent said</dt>
+          <dd className="mt-1 text-lg font-medium break-words">
+            {run.said ? <q>{run.said}</q> : 'Nothing. It never said it was done.'}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-soft font-semibold">The count found</dt>
+          <dd className="mt-1 text-lg">
+            <Outcome kind={run.outcome} />
+          </dd>
+          <dd className="mt-1">{MEANING[run.outcome]}</dd>
+        </div>
+      </dl>
       {step ? (
         <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_23rem]">
           <div className="min-w-0">
@@ -122,7 +139,18 @@ function Player({ run, folder }: { run: FullRun; folder: string }) {
                 {index + 1} of {last + 1}
               </span>
             </div>
-            {step.note && <p className="mt-4 max-w-[75ch] whitespace-pre-line">{step.note}</p>}
+            {step.note && (
+              <details
+                open={thinking}
+                onToggle={(event) => setThinking(event.currentTarget.open)}
+                className="mt-4 max-w-[75ch]"
+              >
+                <summary className="link w-fit cursor-pointer py-2 font-semibold">
+                  What the model wrote before this step
+                </summary>
+                <p className="text-soft mt-2 whitespace-pre-line">{step.note}</p>
+              </details>
+            )}
           </div>
           <ol
             ref={list}
@@ -135,17 +163,25 @@ function Player({ run, folder }: { run: FullRun; folder: string }) {
                   type="button"
                   aria-current={place === index ? 'step' : undefined}
                   onClick={() => go(place)}
-                  className="hover:bg-raise aria-[current=step]:bg-raise aria-[current=step]:border-yellow w-full cursor-pointer border-l-4 border-transparent px-3 py-2.5 text-left text-sm break-words"
+                  className="group hover:bg-raise aria-[current=step]:bg-raise grid w-full cursor-pointer grid-cols-[2rem_1fr] gap-x-2 px-2 py-2.5 text-left text-sm break-words"
                 >
-                  {describe(one)}
-                  {one.writes?.map((write) => (
-                    <GateLine key={`${write.what}${write.verdict}`} {...write} />
-                  ))}
-                  {one.sent_back && (
-                    <span className="text-bad mt-1 block font-semibold">
-                      Sent back by the count. {one.sent_back.join(' ')}
-                    </span>
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className="group-aria-[current=step]:bg-yellow group-aria-[current=step]:text-on-yellow self-start rounded-control py-0.5 text-center font-semibold tabular-nums"
+                  >
+                    {place + 1}
+                  </span>
+                  <span className="min-w-0">
+                    {describe(one)}
+                    {one.writes?.map((write) => (
+                      <GateLine key={`${write.what}${write.verdict}`} {...write} />
+                    ))}
+                    {one.sent_back && (
+                      <span className="text-bad mt-1 block font-semibold">
+                        Sent back by the count. {one.sent_back.join(' ')}
+                      </span>
+                    )}
+                  </span>
                 </button>
               </li>
             ))}
@@ -158,10 +194,9 @@ function Player({ run, folder }: { run: FullRun; folder: string }) {
       <section className="mt-14 grid gap-x-16 gap-y-6 lg:grid-cols-[20rem_1fr]">
         <div>
           <h2 className="text-xl">What the count found</h2>
-          <p className="mt-4 text-lg">
-            <Outcome kind={run.outcome} />
+          <p className="mt-4">
+            The customer's database after the work, line by line, next to what the order asked for.
           </p>
-          <p className="text-soft mt-1">{MEANING[run.outcome]}</p>
           <p className="text-soft mt-4 text-sm">
             {run.steps.length} steps in {minutes(run.seconds)}
             {run.usage.model_calls > 0 &&

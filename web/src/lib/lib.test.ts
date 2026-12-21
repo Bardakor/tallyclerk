@@ -13,6 +13,10 @@ test('durations', () => {
 test('steps in plain words, with or without a named target', () => {
   const step = { picture: '01.webp', seconds: 1, note: '' }
   expect(say({ ...step, name: 'click', element: 'Save button' })).toBe('Clicks save button')
+  expect(say({ ...step, name: 'click', element: 'CF-2210 file link' })).toBe('Clicks CF-2210 file link')
+  expect(say({ ...step, name: 'write', text: '13/01/2027', element: 'ETA input field' })).toBe(
+    'Types 13/01/2027 in ETA input field',
+  )
   expect(say({ ...step, name: 'write', text: '12/01/2027', x: 1, y: 1 })).toBe(
     'Types 12/01/2027 at the mark',
   )

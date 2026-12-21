@@ -1,21 +1,10 @@
+import { Flow } from '@/components/Flow'
 import { Page } from '@/components/Page'
+import { Shot } from '@/components/Shot'
 import { REPO } from '@/layout/Layout'
 
-const PATH = [
-  { who: 'The agent', what: 'sees a picture of the screen and asks for a click or some text.' },
-  {
-    who: 'The gate',
-    what: 'lets reading pass. It reads every form before it is sent, and answers pass, refuse or ask a person.',
-  },
-  {
-    who: "The customer's systems",
-    what: 'get the writes that passed. They have no API and do not know Tallyclerk exists.',
-  },
-  {
-    who: 'The count',
-    what: 'compares the database before and after, with a connection that cannot write.',
-  },
-]
+/** A real refusal from a recorded run: the small model typed the wrong arrival date. */
+const REFUSAL = '/evals/local/AN-103-with/06.webp'
 
 const CHOICES = [
   {
@@ -55,23 +44,29 @@ export function Component() {
       title="How it works"
       intro="An agent that uses a computer ends with a sentence about its own work. H Company's documentation calls that sentence a self-assessment and advises to validate it when the stakes are high. This is one way to do it."
     >
-      <ol className="border-ink border-t-2 max-w-4xl">
-        {PATH.map(({ who, what }) => (
-          <li key={who} className="border-line grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[15rem_1fr]">
-            <h2 className="text-lg">{who}</h2>
-            <p>{what}</p>
-          </li>
-        ))}
-      </ol>
+      <h2 className="text-2xl">The path of one write</h2>
+      <div className="mt-8">
+        <Flow />
+      </div>
 
       <h2 className="mt-20 text-2xl">Choices</h2>
-      <div className="mt-8 grid max-w-5xl gap-x-16 gap-y-10 md:grid-cols-2">
-        {CHOICES.map(({ title, text }) => (
-          <section key={title}>
-            <h3 className="text-lg">{title}</h3>
-            <p className="mt-2 max-w-[56ch]">{text}</p>
-          </section>
-        ))}
+      <div className="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
+        <div className="grid max-w-[60ch] gap-y-8">
+          {CHOICES.map(({ title, text }) => (
+            <section key={title}>
+              <h3 className="text-lg">{title}</h3>
+              <p className="mt-2">{text}</p>
+            </section>
+          ))}
+        </div>
+        <div className="self-start lg:sticky lg:top-24">
+          <Shot
+            src={REFUSAL}
+            crop={{ x: 340, y: 300, w: 600, h: 190 }}
+            alt="A page titled Not sent: the arrival date you typed is not the one in the notice. Read it again. A Go back link."
+            caption="What the agent saw when it typed the wrong arrival date. The page says what is off, not what the right date is, and leads back to the form."
+          />
+        </div>
       </div>
 
       <h2 className="mt-20 text-2xl">How the runs were made</h2>

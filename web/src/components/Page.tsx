@@ -50,7 +50,7 @@ export function ButtonLink({
 
 export function Problem({ message, retry }: { message: string; retry?: () => void }) {
   return (
-    <div role="alert" className="border-bad max-w-[62ch] border-l-4 py-1 pl-4">
+    <div role="alert" className="border-bad max-w-[62ch] rounded-control border-2 px-4 py-3">
       <p>{message}</p>
       {retry && (
         <button type="button" className="link mt-2 cursor-pointer font-semibold" onClick={retry}>
